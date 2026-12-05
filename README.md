@@ -25,9 +25,9 @@ on the rest.
 | [Notifications](conventions/notifications.md) | Only when someone has to act: audiences, severity channels, fixed tags that clear themselves |
 | [Backups](conventions/backups.md) | Git is not a backup, Home Assistant creates them, two places, the key in a password manager, a warning when the last one is too old |
 | [Release](conventions/release.md) | Git as the source, one [script](scripts/release.sh) that commits UI changes, syncs, and decides between nothing, reload and restart |
+| [AI agents](conventions/ai-agents.md) | One `AGENTS.md` with rules instead of a tour, links instead of copies, skills for procedures, hard boundaries, read-only live access, and a [template](templates/AGENTS.md) |
 
-The playbook grows step by step. Planned next: instructions for AI agents working on a Home
-Assistant configuration.
+The playbook grows step by step, as new patterns prove themselves in practice.
 
 ## Background
 
