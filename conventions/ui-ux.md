@@ -74,6 +74,8 @@ phone, a wall panel or in a notification.
 
 - **Green** is fine, **amber** needs attention soon, **red** needs action now. Use them for
   that and nothing else, so a colour never needs a legend.
+- Fixed scales for measured values (temperature, humidity, power, charge) and a Jinja file
+  that implements them: [Colours](colours.md).
 - **Badges only when something needs attention**: a deviation, an action to take, a device
   that is not on Auto. No news, no badge; the top bar stays calm and means something.
 - A badge does not repeat the card right below it.

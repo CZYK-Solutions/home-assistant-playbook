@@ -1,0 +1,90 @@
+{#- Colour scales from the Home Assistant Playbook (conventions/colours.md), MIT.
+    Copy to custom_templates/colours.jinja and import in a card or template:
+      {% from 'colours.jinja' import colour_temperature %}
+      {{ colour_temperature(states('sensor.living_room_temperature')) }}
+    Every limit is an optional argument; pass a helper's state to make it configurable.
+    Unknown or non-numeric values return grey. -#}
+
+{%- set GREEN = '#16A34A' -%}
+{%- set AMBER = '#FFC107' -%}
+{%- set RED = '#EF4444' -%}
+{%- set GREY = '#8F95A3' -%}
+{%- set LIGHT_GREY = '#D0D5DD' -%}
+{%- set WHITE = '#F2F4F7' -%}
+
+{#- Status: 'ok', 'warning', 'critical'; anything else is grey. -#}
+{%- macro colour_status(level) -%}
+{{ {'ok': GREEN, 'warning': AMBER, 'critical': RED}.get(level, GREY) }}
+{%- endmacro -%}
+
+{%- macro colour_switch(state, background=false) -%}
+{%- if state not in ['on', true] -%}{{ GREY }}
+{%- elif background -%}{{ LIGHT_GREY }}
+{%- else -%}{{ WHITE }}
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro colour_temperature(value, very_cold=10, cold=18, warm=24, hot=28) -%}
+{%- if not value | is_number -%}{{ GREY }}
+{%- else -%}{%- set v = value | float -%}
+{%- if v < very_cold | float -%}#155EEF
+{%- elif v < cold | float -%}#00A3A3
+{%- elif v <= warm | float -%}{{ GREEN }}
+{%- elif v <= hot | float -%}#F97316
+{%- else -%}{{ RED }}
+{%- endif -%}{%- endif -%}
+{%- endmacro -%}
+
+{%- macro colour_humidity(value, very_dry=30, dry=40, humid=60, very_humid=70) -%}
+{%- if not value | is_number -%}{{ GREY }}
+{%- else -%}{%- set v = value | float -%}
+{%- if v < very_dry | float -%}#8B4513
+{%- elif v < dry | float -%}#F97316
+{%- elif v <= humid | float -%}{{ GREEN }}
+{%- elif v <= very_humid | float -%}#155EEF
+{%- else -%}#4B0082
+{%- endif -%}{%- endif -%}
+{%- endmacro -%}
+
+{#- Air quality: CO2 in ppm (defaults 800/1200) or PM2.5 in µg/m³ (pass 15/35). -#}
+{%- macro colour_air(value, attention=800, action=1200) -%}
+{%- if not value | is_number -%}{{ GREY }}
+{%- else -%}{%- set v = value | float -%}
+{%- if v < attention | float -%}{{ GREEN }}
+{%- elif v <= action | float -%}{{ AMBER }}
+{%- else -%}{{ RED }}
+{%- endif -%}{%- endif -%}
+{%- endmacro -%}
+
+{#- Power in W: negative is charging, positive is discharging. -#}
+{%- macro colour_power(value, low=20, medium=100, high=200, very_high=250) -%}
+{%- if not value | is_number -%}{{ GREY }}
+{%- else -%}{%- set v = value | float -%}
+{%- if v == 0 -%}{{ LIGHT_GREY }}
+{%- elif v < 0 -%}{%- set c = -v -%}
+{%- if c > very_high | float -%}#6A00F4
+{%- elif c > high | float -%}#155EEF
+{%- elif c > medium | float -%}#00A3A3
+{%- elif c > low | float -%}{{ GREEN }}
+{%- else -%}{{ GREY }}
+{%- endif -%}
+{%- else -%}
+{%- if v > very_high | float -%}{{ RED }}
+{%- elif v > high | float -%}#F97316
+{%- elif v > medium | float -%}#FACC15
+{%- elif v > low | float -%}{{ WHITE }}
+{%- else -%}{{ LIGHT_GREY }}
+{%- endif -%}
+{%- endif -%}{%- endif -%}
+{%- endmacro -%}
+
+{%- macro colour_soc(value, good=75, fair=50, low=30, very_low=20) -%}
+{%- if not value | is_number -%}{{ GREY }}
+{%- else -%}{%- set v = value | float -%}
+{%- if v > good | float -%}{{ GREEN }}
+{%- elif v > fair | float -%}#C0FF00
+{%- elif v > low | float -%}{{ AMBER }}
+{%- elif v > very_low | float -%}#F97316
+{%- else -%}{{ RED }}
+{%- endif -%}{%- endif -%}
+{%- endmacro -%}
