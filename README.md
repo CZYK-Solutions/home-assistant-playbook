@@ -17,7 +17,7 @@ on the rest.
 
 | Part | What it covers |
 | --- | --- |
-| [Naming](conventions/naming.md) | Entity IDs from folder paths, suffixes, units, `_raw` sensors, renaming safely |
+| [Naming](conventions/naming.md) | Boundaries around concepts, starting specific, suffixes, units, `_raw` sensors, renaming safely |
 
 The playbook grows step by step. Planned next: packages per domain, source sensors, manual
 first (a control mode per device), screens in levels, notification patterns, backups, a
