@@ -1,0 +1,40 @@
+# Home Assistant Playbook
+
+Conventions, patterns, scripts and AI-agent skills for Home Assistant configurations that last.
+
+This is how [CZYK. Solutions](https://solutions.czyk.nl) builds and maintains Home Assistant
+setups for homes and off-grid vehicles, each with its own instance, all kept in git.
+The playbook collects what turned out to work, written so you can use it in your own
+configuration.
+
+## Who it is for
+
+You have more than a handful of automations, or more than one instance, and you want a
+configuration you still understand a year from now. Take what is useful; nothing here depends
+on the rest.
+
+## What you find here
+
+| Part | What it covers |
+| --- | --- |
+| [Naming](conventions/naming.md) | Boundaries around concepts, starting specific, suffixes, units, `_raw` sensors, renaming safely |
+
+The playbook grows step by step. Planned next: packages per domain, source sensors, manual
+first (a control mode per device), screens in levels, notification patterns, backups, a
+release script for config in git, and instructions for AI agents working on a Home Assistant
+configuration.
+
+## Background
+
+More about the approach, including how it applies domain-driven design to Home Assistant, is
+on [solutions.czyk.nl](https://solutions.czyk.nl).
+
+Related open-source ESPHome packages:
+
+- [esphome-maxxfan-ir](https://github.com/CZYK-Solutions/esphome-maxxfan-ir)
+- [esphome-plant-waterer](https://github.com/CZYK-Solutions/esphome-plant-waterer)
+- [esphome-vevor-diesel-heater-ble](https://github.com/CZYK-Solutions/esphome-vevor-diesel-heater-ble)
+
+## License
+
+[MIT](LICENSE). Issues and suggestions are welcome; there is no support promise.
