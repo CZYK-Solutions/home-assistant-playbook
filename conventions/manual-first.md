@@ -5,8 +5,14 @@ device there is a way back to a state where the smart part stays out of the way.
 
 That sounds obvious, until an automation switches the bathroom fan off a minute after you
 turned it on, a thermostat overrules the panel on the heater, or the only way to stop a
-controller is to pull its plug. This page describes a small pattern that prevents that: a
-**control mode per device**.
+controller is to pull its plug.
+
+It also matters when the smart part is gone. The server crashes, the internet goes down,
+an update breaks an integration, the Wi-Fi drops: the lights, the heating and the fan still
+have to work, with their own switches, panels and remotes. Never build something that can
+only be operated through Home Assistant.
+
+This page describes a small pattern for both: a **control mode per device**.
 
 It builds on [Naming](naming.md) and [Packages per domain](packages.md).
 
@@ -21,6 +27,8 @@ It builds on [Naming](naming.md) and [Packages per domain](packages.md).
   follows the mode and remembers it.
 - A choice made **on the device** is not overwritten: send commands only when something
   changes in Home Assistant.
+- Every device keeps working **without Home Assistant**: its own switch, panel or remote,
+  and device-side logic that does not depend on the server.
 
 ## A control mode per device
 
@@ -189,3 +197,4 @@ control, and should stand.
 5. Nothing returns the mode to Auto by itself; the devices not on Auto are visible.
 6. Logic on the device has its own stored switch that follows the mode.
 7. Commands only on change, so a choice made on the device stands.
+8. With Home Assistant or the network down, the device can still be operated by hand.
