@@ -17,7 +17,7 @@ It builds on [Source sensors](../conventions/source-sensors.md) and [Packages pe
   forecast reads this sensor instead of its own guess.
 - **Intent wins over signals.** Away and asleep come from something a person does on purpose:
   setting the alarm, an away switch, a sleep mode. No sensor can overrule them.
-- **Signals only decide between home and empty**: recent activity, motion, a running engine,
+- **Signals only decide between home and empty**: recent activity, motion and
   carbon dioxide.
 - **Carbon dioxide as a source, not a level**: count how fast people add it, not how high it is.
 - **Leave out what runs without people**, such as a schedule or a timer.
@@ -61,7 +61,6 @@ Every signal is evidence that someone was there recently, and each one fades:
   threshold (a kettle, a blanket). Hold it for a while, two hours for example, then let it go.
 - **Motion**: holds for half an hour. Ignore the motion of someone walking out of the door
   right after they set away.
-- **A running engine**, in a vehicle: someone is driving.
 - **Carbon dioxide**, see below.
 
 Leave out everything that runs without people: lights on a schedule, a fridge, a robot
