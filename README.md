@@ -23,10 +23,10 @@ on the rest.
 | [Manual first](conventions/manual-first.md) | A control mode per device, a short safety list, and automation that never takes the switch away |
 | [UI and UX](conventions/ui-ux.md) | Calm dashboards: one question per card, fixed colours, status in words, screens in levels, physical controls |
 | [Notifications](conventions/notifications.md) | Only when someone has to act: audiences, severity channels, fixed tags that clear themselves |
+| [Backups](conventions/backups.md) | Git is not a backup, Home Assistant creates them, two places, the key in a password manager, a warning when the last one is too old |
 
-The playbook grows step by step. Planned next: backups, a
-release script for config in git, and instructions for AI agents working on a Home Assistant
-configuration.
+The playbook grows step by step. Planned next: a release script for config in git, and
+instructions for AI agents working on a Home Assistant configuration.
 
 ## Background
 
