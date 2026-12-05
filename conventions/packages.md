@@ -40,6 +40,8 @@ working; move it into a package when you are working on that concept anyway. The
 as with names: start simple and specific, and make it more structured when you feel the
 need.
 
+Read more: [Play, build, rest, refactor](https://solutions.czyk.nl/articles/let-software-emerge/#steps), in *Let software emerge*.
+
 Moving to code does ask for a workflow: the configuration in git, edits made outside Home
 Assistant, and a step that brings those edits to the running instance (pull, config check,
 reload or restart). A later page in this playbook covers such a release flow.
@@ -198,6 +200,9 @@ planning:
 Keep it outside `packages/`: with `!include_dir_named`, every YAML file there is loaded as
 a package. When a module needs something outside its list, add it as an exception with one line of why. A growing
 list of exceptions is a sign the boundary is in the wrong place.
+
+Read more: [Domain-Driven Design keeps it readable](https://solutions.czyk.nl/articles/let-software-emerge/#architecture), on boundaries and
+dependencies that run one way.
 
 ## A README per domain
 

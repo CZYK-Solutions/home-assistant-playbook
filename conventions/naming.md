@@ -41,6 +41,8 @@ Typing the prefix in the entity picker then shows everything about that concept,
 else. This is the core idea of domain-driven design: a boundary around one concept, with its
 own language inside it. You do not need more theory than that to start.
 
+Read more: [Domain-Driven Design keeps it readable](https://solutions.czyk.nl/articles/let-software-emerge/#architecture), in *Let software emerge*.
+
 ### Start specific, generalise later
 
 Pick the most specific name that is true today. If there is one CO2 sensor in the living
@@ -51,14 +53,15 @@ Going the other way is expensive. A generic `sensor.co2` that later has to mean 
 room" in one automation and "the highest of all rooms" in another has to be untangled
 reference by reference.
 
+Read more: [Let software emerge](https://solutions.czyk.nl/articles/let-software-emerge/#emerge), on duplicating before you abstract.
+
 ### When your configuration grows
 
 Once a concept has more than a few entities, it helps to give it its own YAML file in
 [packages](https://www.home-assistant.io/docs/configuration/packages/). Related concepts can
 then be grouped in a folder (a domain), and the prefix follows the folder path:
 `packages/energy/storage/battery.yaml` holds `sensor.energy_storage_battery_percentage`.
-That is how CZYK. Solutions structures larger setups; a separate page on packages per domain
-follows. Starting with concept names makes that step a matter of moving code, not renaming.
+That is how CZYK. Solutions structures larger setups; see [Packages per domain](packages.md). Starting with concept names makes that step a matter of moving code, not renaming.
 
 ## Suffixes
 
