@@ -5,7 +5,8 @@ Conventions, patterns, scripts and AI-agent skills for Home Assistant configurat
 This is how [CZYK. Solutions](https://solutions.czyk.nl) builds and maintains Home Assistant
 setups for homes and off-grid vehicles, each with its own instance, all kept in git.
 The playbook collects what turned out to work, written so you can use it in your own
-configuration.
+configuration. For an illustrated overview of every part, see the
+[project page](https://solutions.czyk.nl/projects/home-assistant-playbook/).
 
 ## Who it is for
 
