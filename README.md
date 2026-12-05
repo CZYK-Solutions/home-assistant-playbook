@@ -22,8 +22,9 @@ on the rest.
 | [Source sensors](conventions/source-sensors.md) | One wrapper per external entity, so a new device means changing one line |
 | [Manual first](conventions/manual-first.md) | A control mode per device, a short safety list, and automation that never takes the switch away |
 | [UI and UX](conventions/ui-ux.md) | Calm dashboards: one question per card, fixed colours, status in words, screens in levels, physical controls |
+| [Notifications](conventions/notifications.md) | Only when someone has to act: audiences, severity channels, fixed tags that clear themselves |
 
-The playbook grows step by step. Planned next: notification patterns, backups, a
+The playbook grows step by step. Planned next: backups, a
 release script for config in git, and instructions for AI agents working on a Home Assistant
 configuration.
 
