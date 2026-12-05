@@ -117,15 +117,15 @@ safety list.
 
 ## The safety list
 
-Some things must happen whatever the mode: switch the heater off when the engine starts,
-close a valve when the alarm goes off, stop charging when the battery is too hot. Keep that
-list short and write it down at the top of the package, so anyone can see what still acts
-on the device in Manual:
+Some things must happen whatever the mode: close the main water valve when a leak sensor
+gets wet, stop the ventilation when a smoke detector goes off so it does not feed a fire,
+switch off an electric heater that runs too hot. Keep that list short and write it down at
+the top of the package, so anyone can see what still acts on the device in Manual:
 
 ```yaml
 # Safety list (also wins in Manual):
-#   - Engine running: heater off.
-#   - Smoke detected: fan off.
+#   - Smoke detected: ventilation off.
+#   - Space heater above 80 °C or tipped over: plug off.
 ```
 
 If an item on that list feels like a convenience rather than safety, it does not belong
