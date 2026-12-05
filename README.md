@@ -21,8 +21,9 @@ on the rest.
 | [Packages per domain](conventions/packages.md) | From one file per concept to a folder per domain, public and internal sensors, who may read whom |
 | [Source sensors](conventions/source-sensors.md) | One wrapper per external entity, so a new device means changing one line |
 | [Manual first](conventions/manual-first.md) | A control mode per device, a short safety list, and automation that never takes the switch away |
+| [Screens in levels](conventions/screen-levels.md) | From overview to technical detail one level at a time, controls on top, jargon at the bottom |
 
-The playbook grows step by step. Planned next: screens in levels, notification patterns, backups, a
+The playbook grows step by step. Planned next: notification patterns, backups, a
 release script for config in git, and instructions for AI agents working on a Home Assistant
 configuration.
 
