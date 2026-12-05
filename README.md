@@ -22,11 +22,11 @@ on the rest.
 | [Source sensors](conventions/source-sensors.md) | One wrapper per external entity, so a new device means changing one line |
 | [Manual first](conventions/manual-first.md) | A control mode per device, a short safety list, and automation that never takes the switch away |
 | [UI and UX](conventions/ui-ux.md) | Calm dashboards: one question per card, fixed colours, status in words, screens in levels, physical controls |
-| [Colours](conventions/colours.md) | Status colours with one meaning, fixed scales for temperature, humidity, air, power and charge, limits as helpers, one [Jinja file](templates/colours.jinja) |
 | [Notifications](conventions/notifications.md) | Only when someone has to act: audiences, severity channels, fixed tags that clear themselves |
 | [Backups](conventions/backups.md) | Git is not a backup, Home Assistant creates them, two places, the key in a password manager, a warning when the last one is too old |
 | [Release](conventions/release.md) | Git as the source, one [script](scripts/release.sh) that commits UI changes, syncs, and decides between nothing, reload and restart |
 | [AI agents](conventions/ai-agents.md) | One `AGENTS.md` with rules instead of a tour, links instead of copies, skills for procedures, hard boundaries, read-only live access, and a [template](templates/AGENTS.md) |
+| [Colours](conventions/colours.md) | Status colours with one meaning, fixed scales for temperature, humidity, air, power and charge, limits as helpers, one [Jinja file](templates/colours.jinja) |
 
 The playbook grows step by step, as new patterns prove themselves in practice.
 
