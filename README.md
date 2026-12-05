@@ -18,8 +18,9 @@ on the rest.
 | Part | What it covers |
 | --- | --- |
 | [Naming](conventions/naming.md) | Boundaries around concepts, starting specific, suffixes, units, `_raw` sensors, renaming safely |
+| [Packages per domain](conventions/packages.md) | From one file per concept to a folder per domain, public and internal sensors, who may read whom |
 
-The playbook grows step by step. Planned next: packages per domain, source sensors, manual
+The playbook grows step by step. Planned next: source sensors, manual
 first (a control mode per device), screens in levels, notification patterns, backups, a
 release script for config in git, and instructions for AI agents working on a Home Assistant
 configuration.
