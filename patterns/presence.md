@@ -3,8 +3,8 @@
 "Is someone home?" sounds like one question, but a configuration that grows ends up with
 several answers to it. The climate card counts carbon dioxide, the energy forecast looks at
 the last hour of consumption, the alarm knows you left. Sooner or later they disagree: the
-climate card says someone is home while the alarm is set to away, because a heater on frost
-protection also raises the CO2.
+climate card says someone is home while the alarm is set to away, because the CO2 from this
+morning has not dropped yet.
 
 This pattern describes one presence model that everything else reads.
 
@@ -20,7 +20,7 @@ It builds on [Source sensors](../conventions/source-sensors.md) and [Packages pe
 - **Signals only decide between home and empty**: recent activity, motion, a running engine,
   carbon dioxide.
 - **Carbon dioxide as a source, not a level**: count how fast people add it, not how high it is.
-- **Leave out what runs without people**, such as a heater on frost protection.
+- **Leave out what runs without people**, such as a schedule or a timer.
 - **A reason next to the state**, so you can see why the model thinks what it thinks.
 - **A manual choice** next to Auto, for the days the model gets it wrong.
 
@@ -38,7 +38,7 @@ send nothing to the people who left. Empty is a guess: the heating keeps its set
 signal turns it back to home without anyone doing anything.
 
 The order matters. Check away first, then asleep, then the signals. Once someone has said
-they are away, carbon dioxide from the heater or a light on a timer does not bring them back.
+they are away, a CO2 level that is still high or a light on a timer does not bring them back.
 
 Anything that used to have its own presence sensor now derives from the model, under its old
 name if other things depend on it, such as `binary_sensor.living_room_presence` being on for
@@ -64,15 +64,15 @@ Every signal is evidence that someone was there recently, and each one fades:
 - **A running engine**, in a vehicle: someone is driving.
 - **Carbon dioxide**, see below.
 
-Leave out everything that runs without people: a heater on frost protection, a fridge, a
-display that lights up because the model says someone is home. A signal that follows the
+Leave out everything that runs without people: lights on a schedule, a fridge, a robot
+vacuum, a display that lights up because the model says someone is home. A signal that follows the
 model would keep it on forever.
 
 ## Carbon dioxide as a source
 
 A CO2 level is a slow signal. After everyone leaves, it takes hours to drop, so "above
-650 ppm means someone is home" stays on long after the door closed, and a heater that lets
-in a little CO2 can keep it on all night.
+650 ppm means someone is home" stays on long after the door closed, and a
+busy evening can keep it on all night.
 
 Count how fast CO2 is being added instead. In a closed space without people, CO2 drops
 towards the outdoor level (about 420 ppm) at a steady pace, set by the ventilation. Add that
