@@ -12,7 +12,8 @@ specific.
 
 ## In short
 
-- **One file per concept** to start: `packages/battery.yaml` holds everything about the
+- **Start in the UI**, move to code when it grows.
+- **One file per concept** when you move to code: `packages/battery.yaml` holds everything about the
   battery.
 - When related concepts pile up, group them in a **folder per domain** (`energy/`,
   `climate/`, `security/`). The prefix of an entity follows the folder path.
@@ -21,6 +22,27 @@ specific.
 - Write down **which domain may read which**, so dependencies stay one-way.
 - Keep the whole configuration in YAML, so a fresh install works without clicking things
   back together.
+
+## UI or code
+
+Packages are code. Before you start with them, decide where you build: in the UI or in
+files. Our advice: **start in the UI, and move to code once it grows.**
+
+| | UI | Code (YAML files) |
+| --- | --- | --- |
+| Getting started | Click it together, see the result at once | Needs a setup: an editor, git, and a way to deploy |
+| Finding things | Gets hard: a needle in a haystack of helpers and automations | Search, jump to definition, everything about a concept in one file |
+| Changing many things | One by one, by hand | IDE and refactor tools, or an AI agent that edits the files |
+| History | Hard to see what changed and why | Every change is a commit you can review and undo |
+
+There is no need to choose once and for all. A helper or automation made in the UI keeps
+working; move it into a package when you are working on that concept anyway. The same idea
+as with names: start simple and specific, and make it more structured when you feel the
+need.
+
+Moving to code does ask for a workflow: the configuration in git, edits made outside Home
+Assistant, and a step that brings those edits to the running instance (pull, config check,
+reload or restart). A later page in this playbook covers such a release flow.
 
 ## Step 1: one file per concept
 
