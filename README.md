@@ -29,7 +29,16 @@ on the rest.
 | [Release](conventions/release.md) | Git as the source, one [script](scripts/release.sh) that commits UI changes, syncs, and decides between nothing, reload and restart |
 | [AI agents](conventions/ai-agents.md) | One `AGENTS.md` with rules instead of a tour, links instead of copies, skills for procedures, hard boundaries, read-only live access, and a [template](templates/AGENTS.md) |
 
-The playbook grows step by step, as new patterns prove themselves in practice.
+## Patterns
+
+The conventions above are about how to build. A pattern is a model of the home itself, built
+with those conventions, that most configurations end up needing.
+
+| Pattern | What it covers |
+| --- | --- |
+| [Presence](patterns/presence.md) | One model with away, asleep, home and empty; intent wins over signals, carbon dioxide as a source instead of a level |
+
+The playbook grows step by step, as new conventions and patterns prove themselves in practice.
 
 ## Background
 
