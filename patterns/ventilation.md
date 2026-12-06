@@ -1,6 +1,6 @@
 # Ventilation
 
-![The room with the most carbon dioxide decides. The further it is above "good", the more to open, adjusted for the weather and for what is already happening, and silent once someone has acted on it.](../images/ventilation.png)
+![The room with the most carbon dioxide decides how much to open. Indoor spreads the air to a fresher room, outdoor brings in new air, and either only works when a temperature difference, wind or a fan moves it.](../images/ventilation.png)
 
 Fresh air is the part of the indoor climate people notice last: carbon dioxide rises slowly,
 and by the time the room feels stuffy, concentration and sleep have already suffered. A
@@ -19,8 +19,8 @@ It builds on [Colours](../conventions/colours.md), [Manual first](../conventions
 - **Steps instead of one alarm**: the further above "good", the more to open.
 - **Context in the advice**: cold outside means a short airing; air that is already
   improving needs nothing; a fresher room next door may be enough.
-- **Inner door or outside door**: an inner door shares air with the rest of the home, an
-  outside door brings in fresh air. Advise the one that helps, and only doors the room has.
+- **Indoor or outdoor**: an inner door spreads the air that is there, a window or outside
+  door brings in new air; both need a temperature difference, wind or a fan to move it.
 - **Silent when it is already done**: an open window or fast-falling CO2 means the advice
   was followed.
 - **Cooking and showering get their own mode**: a quick rise switches a fan to extract for a
@@ -78,20 +78,31 @@ The same number does not always need the same advice:
 - **Bad air outside**: when the outdoor air quality warning is high, airing is not the
   answer; say that instead.
 
-## Inner door or outside door
+## Indoor or outdoor
 
-The two doors do different things. An **outside door** brings in fresh air, fast: the
-quickest way to clear a room, and the most expensive when it is cold. An **inner door**
-only shares air with the rest of the home: enough when one room is a little stuffy and
-the room next to it is still good, useless when the whole home is.
+There are two ways to ventilate a room, and the advice chooses between them:
 
-- **A little stuffy, fresher room next door**: open the inner door, and name that room
-  ("Bedroom 950 ppm: open the door to the hall, office 640 ppm").
-- **Stuffy everywhere, or above ventilate**: a window, or the outside door for a moment.
-- **No outside door in the room**: a bedroom gets window advice only. Keep per room which
-  doors it has, so the advice never asks for a door that is not there.
-- **Rooms on the same hall count as neighbours**, also a living room that opens onto the
-  hall without a door.
+- **Indoor**: open an inner door and share air with a fresher room. It brings in no new air;
+  it only spreads what is there. Enough when one room is a little stuffy and the room next
+  to it is still good, useless when the whole home is.
+- **Outdoor**: open a window or an outside door and bring in fresh air. The only way to
+  lower CO2 everywhere, and the one that costs heat when it is cold.
+
+Either way, **air only moves when something drives it**:
+
+- **A temperature difference**: warm air rises and leaves at the top, cooler air comes in
+  at the bottom. Between a warm room and a cold hall, or between inside and a cold night.
+- **Wind** on the outside of the building, for the outdoor route.
+- **A fan**: an extractor, a roof fan or mechanical ventilation.
+
+When inside and outside are close in temperature and there is no wind, an open window does
+little, and an open inner door between two rooms of the same temperature does almost
+nothing. Then the advice says so: open two windows on opposite sides so air can cross, or
+switch on the fan. A small difference with no wind is the moment a fan earns its place.
+
+Keep per room which doors it has, so the advice never asks for an outside door in a bedroom
+that has none. Rooms on the same hall count as neighbours, also a living room that opens onto
+the hall without a door.
 
 ## Silent when it is already done
 
@@ -178,8 +189,8 @@ In Dutch, from a camper that uses this pattern every day:
 3. The highest room, named in the advice; rooms without a meter do not count.
 4. Steps between good and ventilate, with the step as an attribute.
 5. Cold outside, falling CO2 and a fresher room next door change the advice.
-6. An inner door when a neighbouring room is fresh, an outside door for fresh air, and only
-   the doors a room has.
+6. Indoor (inner door) only when a neighbour is fresh, outdoor for new air; only the doors a
+   room has, and a fan or cross-ventilation when nothing drives the air.
 7. Silent once the advice is followed.
 8. A notification only at ventilate, only to whoever is home, never at night.
 9. Cooking and showering detected by speed, time-limited, and ended by clean air.
