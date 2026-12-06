@@ -14,7 +14,7 @@ It builds on [Manual first](../conventions/manual-first.md),
 ## In short
 
 - **The switch on the wall always works**: with or without Home Assistant.
-- **Scenes with names, made in the light system's app**: Light, Cosy, Night, Bright. Home
+- **Scenes named after moments, made in the light system's app**: Day, Evening, Night, Cleaning. Home
   Assistant activates them; the app and a wall button still work without it.
 - **Presence switches the scene**: asleep fades to Night, away fades everything out, coming
   home in the dark turns on a soft light.
@@ -44,14 +44,20 @@ directly with its bulbs where the system allows it, so light never depends on a 
 
 ## Scenes with names
 
-People think in moments, not in brightness and colour temperature. Give each moment a name:
+People think in moments, not in brightness and colour temperature. Name the scenes after the
+moment, not after the light:
 
-| Scene | Light |
+| Moment | Light |
 | --- | --- |
-| Light | normal, neutral white |
-| Cosy | low and warm, for the evening |
+| Day | normal, neutral white |
+| Evening | low and warm |
 | Night | very dim and warm, enough to find the way |
-| Bright | everything on full, for cleaning or searching |
+| Cleaning | everything on full, also for searching |
+
+Use the same moment names in every room, in the app as well. Then a scene is always "room +
+moment", the integration brings it in as `scene.living_room_evening`, and an automation can
+pick the scene for any room without a list per room. A room that has no Night scene simply
+has none; the automation skips it.
 
 **Make the scenes in the light system's own app**, such as Philips Hue, and only activate
 them from Home Assistant. The integration brings them in as `scene` entities. Then the same
@@ -71,7 +77,7 @@ The [Presence](presence.md) model already knows the situation:
 | --- | --- |
 | away | everything fades out |
 | asleep | fades to Night, then off |
-| home, in the dark | coming home: Cosy or Night in the entrance |
+| home, in the dark | coming home: Evening, or Night when asleep, in the entrance |
 | empty | the room's lights go off |
 
 Fade in small steps instead of one long transition: not every light supports transitions,
@@ -113,7 +119,7 @@ Follow [UI and UX](../conventions/ui-ux.md):
 - **Level 1**: the scenes as buttons with their names, per room; on and off.
 - **Level 2 and deeper**: brightness, colour, effects, the motion rules and their helpers.
 
-A percentage slider is not level 1: people want "Cosy", not "37 %".
+A percentage slider is not level 1: people want "Evening", not "37 %".
 
 ## Example: a passage light
 
@@ -166,3 +172,4 @@ user in its context, and clears it after the hall has been empty for half an hou
 7. A change by hand wins until the room is empty.
 8. Fade in steps, not a hard switch.
 9. Calm screens: scenes with names first, percentages and colours deeper.
+10. The same moment names in every room, so a scene is always room + moment.
