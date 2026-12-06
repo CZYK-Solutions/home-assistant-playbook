@@ -82,7 +82,14 @@ A home is not one temperature. A good start:
 | Hall | 16 °C | 16 °C |
 
 Each zone has its own target, and the presets move them together: asleep lowers the living
-room, not the bedroom. With the hall as the coolest zone, an open door makes the air of a
+room, not the bedroom.
+
+Slow systems are the exception. Underfloor heating, and a heat pump on low flow temperatures in
+general, take hours to warm up and cool down; the advice is to keep their temperature the same
+day and night. Give those zones one target for Away, Eco, Home and Comfort, and lower them only
+for Holiday. A night setback there saves little and costs comfort in the morning.
+
+With the hall as the coolest zone, an open door makes the air of a
 room mix with the hall, which is how indoor ventilation works (see
 [Ventilation](ventilation.md#temperature-zones)). How many zones you can steer depends on the
 way you heat; one thermostat for the whole home is one zone.
