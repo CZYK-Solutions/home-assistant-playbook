@@ -19,7 +19,8 @@ and the [Presence](presence.md) and [Ventilation](ventilation.md) patterns.
 
 ## In short
 
-- **Presets with names**: Away, Eco, Home and Comfort, each a temperature in a helper.
+- **Presets with names**: Holiday, Away, Eco, Home and Comfort, each a temperature in a
+  helper.
 - **Presence picks the preset**: away means Away, asleep means Eco, home means Home. A
   change by hand wins until the situation changes.
 - **Zones**: a warm living room, cooler bedrooms and the coolest hall. The difference also
@@ -39,7 +40,8 @@ temperature:
 
 | Preset | Default | When |
 | --- | --- | --- |
-| Away | 15 °C | nobody home; longer away, lower |
+| Holiday | 10 °C | away for days: only frost protection |
+| Away | 15 °C | nobody home for the day |
 | Eco | 17 °C | asleep, or a short absence |
 | Home | 20 °C | someone home and awake |
 | Comfort | 21 °C | by choice, for a cold evening |
@@ -58,7 +60,7 @@ The [Presence](presence.md) model already knows the situation. Let it choose:
 
 | Presence | Preset |
 | --- | --- |
-| away | Away |
+| away | Away; Holiday after a day away, or by hand |
 | asleep | Eco |
 | home | Home |
 | empty | Eco |
@@ -247,7 +249,7 @@ automation:
                .get(trigger.to_state.state, 'Eco') }}
 ```
 
-A second automation applies the preset: it triggers on the preset and on the four
+A second automation applies the preset: it triggers on the preset and on the five
 temperature helpers, and sets the target of each zone with `climate.set_temperature`.
 
 ## Further reading
