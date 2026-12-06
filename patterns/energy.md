@@ -17,8 +17,8 @@ It builds on [Source sensors](../conventions/source-sensors.md),
 
 - **One all-in price**: the market price plus taxes, supplier markup and VAT, per hour or
   quarter. Every decision uses this number.
-- **A level in words**: cheap, normal or expensive, compared with the rest of the day, not a
-  fixed number of cents.
+- **A level in words**: cheap, normal or expensive, compared with the same calendar day, with
+  a fixed price as a floor.
 - **Shift what can wait**: a device with a known run time starts in the cheapest window that
   still finishes on time.
 - **Own solar first**: surplus power is free; use it before buying.
@@ -49,13 +49,23 @@ once.
 ## A level in words
 
 "23 cents" means nothing to most people; "cheap" does. Compare the current price with the
-known prices of the day:
+other prices of the same day:
 
 | Level | When |
 | --- | --- |
-| Cheap | in the cheapest third of the known hours |
+| Cheap | in the cheapest third of the day's range, or under a fixed all-in price |
 | Normal | in between |
-| Expensive | in the most expensive third |
+| Expensive | in the most expensive third, and above the fixed price |
+
+**Per calendar day, not a rolling window.** Day-ahead prices for tomorrow are published once a
+day, in Europe shortly after the noon auction, around 13:00. Just after that you can see up to
+35 hours ahead; just before, only the rest of today. A rolling window over "all known prices"
+would change its meaning every afternoon. The calendar day stays the same all day, and it is
+what people mean by "cheap today".
+
+**A fixed price as a floor.** On a windy, sunny day every hour can be cheap; the cheapest third
+of a cheap day is still a fine moment. Keep the fixed all-in price as a helper: under it, the
+level is always cheap.
 
 A relative level works in every season: in winter all hours are dearer, but the cheap ones are
 still the moment to run things. Show it with the colours of [Colours](../conventions/colours.md),
@@ -132,6 +142,10 @@ oven. A plan made once in the morning is wrong by evening. Recalculate every hou
 change of the inputs, with the state of that moment. Buy only what is needed until the next
 known cheap moment.
 
+The plan, unlike the level, does use every known price from now on, today and tomorrow. A
+ready-by in the morning can only be planned well after the afternoon publication; before it,
+plan with what is known and plan again when tomorrow arrives.
+
 ## By hand always wins
 
 A plan is an offer, not a lock. Every planned device keeps a [control mode](../conventions/manual-first.md):
@@ -165,18 +179,21 @@ template:
         availability: "{{ states('sensor.energy_price') | is_number }}"
         state: >
           {% set now_price = states('sensor.energy_price') | float %}
+          {% set floor = states('input_number.energy_price_cheap_below') | float(0) %}
           {% set prices = state_attr('sensor.energy_price', 'today') | default([], true) | map('float') | list %}
-          {% if prices | count < 3 %}normal
+          {% if now_price <= floor %}cheap
+          {% elif prices | count < 3 %}normal
           {% else %}
-            {% set sorted = prices | sort %}
-            {% set low = sorted[(sorted | count / 3) | int] %}
-            {% set high = sorted[(sorted | count * 2 / 3) | int] %}
-            {{ 'cheap' if now_price <= low else 'expensive' if now_price >= high else 'normal' }}
+            {% set lo = prices | min %}
+            {% set hi = prices | max %}
+            {% set pos = (now_price - lo) / (hi - lo) if hi > lo else 0.5 %}
+            {{ 'cheap' if pos <= 1/3 else 'expensive' if pos >= 2/3 else 'normal' }}
           {% endif %}
 ```
 
 `sensor.energy_price` is the all-in [source sensor](../conventions/source-sensors.md), with the
-day's prices in the attribute `today`.
+calendar day's prices in the attribute `today`; `input_number.energy_price_cheap_below` is
+the fixed all-in floor.
 
 ## Further reading
 
@@ -188,7 +205,8 @@ day's prices in the attribute `today`.
 ## Checklist
 
 1. One all-in price as a source sensor; markup and tax as helpers.
-2. A level in words, relative to the day, in the colours of the playbook.
+2. A level in words, relative to the calendar day, with a fixed price as a floor, in the
+   colours of the playbook.
 3. Devices that can wait have a run time, a ready-by and contiguous or not.
 4. The plan picks the cheapest window that is still on time, and shows the saving.
 5. Own solar surplus first, with a forecast for planning.
