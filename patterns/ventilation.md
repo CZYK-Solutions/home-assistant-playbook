@@ -144,6 +144,15 @@ template:
 `sensor.living_room_co2_rate` is a `derivative` sensor over ten minutes, in ppm per hour;
 `sensor.living_room_co2` goes through a [source sensor](../conventions/source-sensors.md).
 
+## Further reading
+
+In Dutch, from a camper that uses this pattern every day:
+
+- [Ventileren in je camper of caravan](https://offgrid.czyk.nl/leefklimaat/slim-ventileren-luchtkwaliteit/):
+  fresh air when it is cold outside, and what CO2 does to sleep and concentration.
+- [Slim ventileren: de dakventilator volgt de CO₂](https://offgrid.czyk.nl/automatisering/slim-ventileren-camper-co2-dakventilator/):
+  a roof fan driven by carbon dioxide, with a manual mode next to it.
+
 ## Checklist
 
 1. Advice in plain words; only a fan is switched, and it has a control mode.
