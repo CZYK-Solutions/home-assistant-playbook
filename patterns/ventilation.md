@@ -1,5 +1,7 @@
 # Ventilation
 
+![The room with the most carbon dioxide decides. The further it is above "good", the more to open, adjusted for the weather and for what is already happening, and silent once someone has acted on it.](../images/ventilation.png)
+
 Fresh air is the part of the indoor climate people notice last: carbon dioxide rises slowly,
 and by the time the room feels stuffy, concentration and sleep have already suffered. A
 CO2 meter makes it visible. This pattern turns that number into advice someone can act on,
