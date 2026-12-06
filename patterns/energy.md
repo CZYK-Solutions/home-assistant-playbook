@@ -142,9 +142,11 @@ oven. A plan made once in the morning is wrong by evening. Recalculate every hou
 change of the inputs, with the state of that moment. Buy only what is needed until the next
 known cheap moment.
 
-The plan, unlike the level, does use every known price from now on, today and tomorrow. A
-ready-by in the morning can only be planned well after the afternoon publication; before it,
-plan with what is known and plan again when tomorrow arrives.
+The plan, unlike the level, uses a **rolling window**: every known price from now until the
+ready-by, today and tomorrow, and the cheapest moments in that window. When tomorrow's prices
+are published, the window grows and the chosen moments can shift to a cheaper hour. That is
+expected: a plan is the best choice with what is known now, not a promise. Charging a battery
+works the same way, with "full by" as the ready-by.
 
 ## By hand always wins
 
