@@ -1,6 +1,6 @@
 # Heating
 
-![Presence picks a preset and the preset sets the target per zone. How the target is reached depends on the way you heat: a setpoint on a boiler or heat pump, a valve per room, or heaters Home Assistant switches. A safety list sits on top.](../images/heating.png)
+![Presence picks a preset and the preset sets the target per zone. How the target is reached depends on the way you heat: a setpoint on a boiler or heat pump, a valve per room, or heaters Home Assistant switches. A short safety list sits on top.](../images/heating.png)
 
 Heating is where a smart home can save the most and annoy the most. Too clever, and the
 house fights the person who just turned the heating up; too simple, and it heats an empty
@@ -27,8 +27,8 @@ and the [Presence](presence.md) and [Ventilation](ventilation.md) patterns.
 - **One owner of the schedule**: the device's own schedule or Home Assistant, never both.
 - **A window open pauses that room**.
 - **Manual first**: on manual, Home Assistant changes nothing.
-- **A safety list**: frost, a silent sensor, a fault, and more when Home Assistant switches
-  the heaters itself.
+- **A short safety list**: a silent sensor, a fault, a room that does not get warm; more
+  when Home Assistant switches the heaters itself.
 - **Leave to the device what it does well**: a modulating boiler or heat pump gets a
   setpoint, not a burner.
 
@@ -120,14 +120,14 @@ There is no automatic way back from manual. The person who chose it decides when
 Keep the safety rules in one list, in the package that owns the heating, so it is clear what
 still happens on manual:
 
-- **Frost**: below a minimum inside, with the heating off, ask once per cold period: "It is
-  6 °C inside, turn on frost protection?" A yes sets the Away preset; a no is not asked again
-  until it has been warmer for a while. Let it switch by itself only where that is agreed for
-  that place. A device with its own frost protection keeps it on.
 - **A silent sensor**: when a zone reports no temperature for a long time, say so. Heating
   should never run blind.
-- **A fault**: a boiler or heat pump error, a thermostat offline, or a room that does not
-  reach its target in hours, sends a notification.
+- **A fault**: a boiler or heat pump error, or a thermostat offline, sends a notification.
+- **Not getting warm**: a room that does not reach its target in hours says so.
+
+Frost protection and overheating are usually built into the boiler, the heat pump or the
+thermostat. Leave them on there; Home Assistant only adds them when it switches the heaters
+itself.
 
 ## Ways to heat
 
@@ -199,6 +199,10 @@ on the heater works, and it runs until someone turns it off.
   step that fits, the largest heater first, not everything. Step back up only when the next
   step fits for two minutes with a margin. Set the same limit in the plug or the breaker
   itself, so it also works without Home Assistant.
+- **Frost**: below a minimum inside, with the heating off, ask once per cold period: "It is
+  6 °C inside, turn on frost protection?" A yes sets the Away preset; a no is not asked again
+  until it has been warmer for a while. Let it switch by itself only where that is agreed for
+  that place.
 
 ## On screen
 
@@ -209,8 +213,8 @@ Follow [UI and UX](../conventions/ui-ux.md):
 - **Level 2 and deeper**: the device details, the controller, the learned heat loss and the
   graphs.
 
-A notification only for what someone has to do: frost, a fault, heating that switched off
-for safety. Never for a preset that changed.
+A notification only for what someone has to do: a fault, a room that does not get warm,
+heating that switched off for safety. Never for a preset that changed.
 
 ## Example: presence picks the preset
 
@@ -263,9 +267,9 @@ In Dutch, from a camper where Home Assistant switches the heater itself:
 4. One owner of the schedule, written down in the package.
 5. A window open pauses that room.
 6. Automatic or Manual; on manual Home Assistant changes nothing.
-7. Safety: frost asked once per cold period, a silent sensor, a fault.
+7. Safety: a silent sensor, a fault, a room that does not get warm.
 8. Leave to the device what it does well: a boiler or heat pump gets a setpoint, a valve a
    target per room.
 9. When Home Assistant switches the heaters: a thermostat plus a controller in steps, the
-   learned heat loss, and a longer safety list with overheating and a power limit.
+   learned heat loss, and a longer safety list with overheating, a power limit and frost.
 10. Calm screens: the temperature and preset in words first, the technique deeper.
