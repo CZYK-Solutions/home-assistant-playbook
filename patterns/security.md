@@ -1,6 +1,6 @@
 # Security
 
-![The alarm mode follows presence: off at home, night when asleep, away when away. Each mode has its own triggers, and a trigger gets a silent or a loud response. There is always a code, the siren always stops, and a new alarm starts with a trial period.](../images/security.png)
+![The alarm mode follows presence: off at home, night when asleep, away when away. Each mode has its own triggers, and a trigger gets a silent or a loud response. Cameras record only when armed and the clips leave the house right away. There is always a code, the siren always stops, and a new alarm starts with a trial period.](../images/security.png)
 
 An alarm that goes off by mistake is worse than no alarm: after the second false alarm people
 stop arming it. This pattern keeps security calm and predictable: the alarm follows the
@@ -18,6 +18,7 @@ It builds on [Manual first](../conventions/manual-first.md),
 - **Triggers per mode**: at night only the outside and the doors; when away also the windows and
   motion inside.
 - **Silent or loud**: record and notify first; the siren only where it helps.
+- **Record only when armed**, and move the clips off the machine right away.
 - **Always a code**: on the panel, a keypad or a key tag. A logged-in dashboard may fill it in.
 - **Delays**: time to leave and time to come in.
 - **A siren that stops**: a time limit, and a stop button.
@@ -84,6 +85,26 @@ Not every trigger needs a siren:
 A silent mode of its own ("Alarm, silent") is useful where neighbours are close or the alarm
 is new. The notification goes over the alarm channel of [Notifications](../conventions/notifications.md):
 critical, with the reason, and a button to disarm or to stop the siren.
+
+## Recording
+
+Cameras are part of security, and also the easiest way to spy on the people who live there.
+
+- **Only when armed**: nothing is recorded while people are just at home. In Night only the
+  cameras that look outside record; cameras inside record only in Away. Better still, turn
+  the inside cameras off or point them away while the alarm is off, so nobody has to trust a
+  setting.
+- **Start with the alarm**: pending and triggered start a recording themselves, also when the
+  trigger was a door contact and not the camera. Keep recording in short clips while the alarm
+  is pending or triggered, with a maximum.
+- **Off the machine, right away**: a clip on the disk of the server means nothing when the
+  house burns down or the server is stolen along with the rest. Upload every clip to another
+  location as soon as it is written, just like [Backups](../conventions/backups.md): two
+  places, access limited to what the upload needs, and a check that it still works.
+- **On a metered or slow connection**: send a small version straight away and the full
+  quality when the connection allows it.
+- **Keep it short**: clear old clips after a couple of weeks, and keep them out of the Home
+  Assistant backups.
 
 ## Always a code
 
@@ -153,8 +174,9 @@ The dashboard button calls `script.security_disarm`; the panel itself keeps
 2. Off, Night, Away and Away without alarm, in plain words.
 3. Triggers per mode in one place, each with its reason.
 4. Silent first, loud only where it helps; notifications on the alarm channel.
-5. The panel always has a code; a logged-in dashboard fills it in through a script.
-6. Delays for leaving and coming in, set on the panel.
-7. A siren with a time limit and a stop button.
-8. A trial period without siren or notifications before it is real.
-9. Calm screens: the mode in words first, the triggers and log deeper.
+5. Recording only when armed, clips uploaded off the machine right away.
+6. The panel always has a code; a logged-in dashboard fills it in through a script.
+7. Delays for leaving and coming in, set on the panel.
+8. A siren with a time limit and a stop button.
+9. A trial period without siren or notifications before it is real.
+10. Calm screens: the mode in words first, the triggers and log deeper.
