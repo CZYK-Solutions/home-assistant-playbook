@@ -143,8 +143,8 @@ ppm in a few minutes, where people in a room add tens. That speed is the trigger
 - **Start**: a rise of about 80 ppm per minute over five minutes, only when someone is home
   and awake, not shortly after the last run. A button for "cooking" and "shower" starts it
   by hand.
-- **While it runs**: the fan extracts instead of blowing in, still controlled by CO2, within
-  the limits that were already set.
+- **While it runs**: extra extraction. The extractor, cooker hood or bathroom fan runs
+  higher than normal, so the moist air leaves the house instead of spreading through it.
 - **Stop**: after a fixed time (half an hour for cooking, twenty minutes for a shower), or
   earlier when CO2 has been back under "good" for a few minutes, or by hand.
 - **Blocked**: when the [presence](presence.md) model says away, or when a safety rule needs
