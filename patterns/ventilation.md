@@ -25,6 +25,8 @@ It builds on [Colours](../conventions/colours.md), [Manual first](../conventions
   was followed.
 - **Cooking and showering get their own mode**: a quick rise switches a fan to extract for a
   while, and back when the air is clean.
+- **Humidity relative to the rooms around it**: not a fixed percentage, which in a damp
+  climate makes a bathroom fan run all day.
 
 ## Thresholds as helpers
 
@@ -153,6 +155,26 @@ ppm in a few minutes, where people in a room add tens. That speed is the trigger
 The fan itself keeps a [control mode](../conventions/manual-first.md): on manual, nothing
 starts by itself, but the cooking button still works.
 
+### Humidity: compared with the rooms around it
+
+A bathroom fan that switches on a fixed humidity, say 70 %, runs far too often in a damp
+climate: on a wet autumn day the whole house sits near that number, and the fan extracts air
+that is no wetter than anywhere else. What matters is whether this room is **wetter than the
+rooms around it**.
+
+Relative humidity depends on temperature, so compare with a room of about the same
+temperature:
+
+- Take the humidity and temperature of the bathroom and of every room that has both.
+- Pick the room whose temperature is closest to the bathroom's, and only readings that are
+  recent.
+- The difference in percentage points is the signal. Above about **6 points**, the room is
+  humid: extract. Switch off a few points lower, so it does not flutter.
+
+A shower makes the difference jump within minutes; damp weather moves all rooms together and
+leaves it near zero. Keep the threshold as a helper. Comparing dew points or absolute humidity
+removes the temperature effect entirely, if all rooms measure temperature well.
+
 ## The advice sensor
 
 ```yaml
@@ -210,3 +232,4 @@ In Dutch, from a camper that uses this pattern every day:
 7. Silent once the advice is followed.
 8. A notification only at ventilate, only to whoever is home, never at night.
 9. Cooking and showering detected by speed, time-limited, and ended by clean air.
+10. Humidity compared with a room of similar temperature, not a fixed percentage.
