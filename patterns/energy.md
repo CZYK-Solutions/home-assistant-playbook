@@ -100,7 +100,10 @@ Two ways to profit from cheap hours, and they are not equal:
   pay for that first.
 
 So shift use first. A hot water tank charged in the cheap hours is smart use too: the heat is
-the job. A home battery charged from the grid only pays when the spread between cheap and
+the job. It loses a little heat while it waits, far less than a battery loses in conversion.
+[A hot water tank is a thermal battery](https://solutions.czyk.nl/articles/heat-pump-thermal-battery/#idea)
+works this out: how much heat by when, the cheapest slots before the showers, nothing to charge
+on holiday, and legionella runs in a cheap hour. A home battery charged from the grid only pays when the spread between cheap and
 expensive is large; often it is not, yet.
 
 Storing your own solar surplus is different. Without net metering, power you feed back earns
