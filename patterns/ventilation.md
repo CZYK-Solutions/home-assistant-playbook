@@ -71,7 +71,8 @@ The same number does not always need the same advice:
 - **Already improving**: when CO2 falls fast, by 150 ppm per hour or more, someone has
   already opened something. Say "falling, leave it".
 - **Too much open**: when the air is good, the heating is on and more than the usual
-  ventilation is open, say so: one window can close.
+  ventilation is open, say so: one window can close. The reason: you do not want to throw
+  heated air away when the air is already fresh enough.
 - **Bad air outside**: when the outdoor air quality warning is high, airing is not the
   answer; say that instead.
 
