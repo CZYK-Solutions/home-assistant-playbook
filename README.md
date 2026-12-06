@@ -39,6 +39,7 @@ with those conventions, that most configurations end up needing.
 | [Presence](patterns/presence.md) | One model with away, asleep, home and empty; intent wins over signals, carbon dioxide as a source instead of a level |
 | [Ventilation](patterns/ventilation.md) | CO2 advice in plain words: thresholds as helpers, the highest room, steps, context, silent once followed, and a cooking and shower mode |
 | [Heating](patterns/heating.md) | Presets with names picked by presence, zones, one owner of the schedule, a window that pauses the room, and what Home Assistant does for each way to heat: a setpoint, a valve per room, or heaters it switches itself |
+| [Lighting](patterns/lighting.md) | The wall switch always works, scenes with names, presence and darkness switch them, motion only for passages, and a change by hand wins until the room is empty |
 
 The playbook grows step by step, as new conventions and patterns prove themselves in practice.
 
