@@ -41,6 +41,7 @@ with those conventions, that most configurations end up needing.
 | [Heating](patterns/heating.md) | Presets with names picked by presence, zones, one owner of the schedule, a window that pauses the room, and what Home Assistant does for each way to heat: a setpoint, a valve per room, or heaters it switches itself |
 | [Lighting](patterns/lighting.md) | The wall switch always works, scenes with names, presence and darkness switch them, motion only for passages, and a change by hand wins until the room is empty |
 | [Energy and prices](patterns/energy.md) | One all-in price as a level in words, shift what can wait to the cheapest window that is still on time, own solar first, a battery only when it pays, and by hand always wins |
+| [Security](patterns/security.md) | The alarm modes follow presence, triggers per mode, a silent and a loud response, always a code, a siren that stops, and a trial period before it is real |
 
 The playbook grows step by step, as new conventions and patterns prove themselves in practice.
 
