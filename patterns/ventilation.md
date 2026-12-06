@@ -110,8 +110,11 @@ difference to drive the air. A good start:
 | Hall | 16 °C |
 
 Common guidance puts living spaces at 19 to 21 °C and bedrooms at 16 to 18 °C; a cooler hall
-is the step in between. With these steps, opening an inner door to the hall moves air on its
-own, and the warmest room is not where the stale air collects.
+is the step in between. With the hall as the coolest zone, an open door from the living room
+or a bedroom makes the air of that room mix with the hall: warm air flows out at the top of
+the door, cooler hall air comes in at the bottom. The hall works as a shared buffer, so every
+room on it can air through its own inner door, and the stale air does not stay where it was
+made.
 
 Keep per room which doors it has, so the advice never asks for an outside door in a bedroom
 that has none. Rooms on the same hall count as neighbours, also a living room that opens onto
