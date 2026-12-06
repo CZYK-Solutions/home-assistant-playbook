@@ -1,6 +1,6 @@
 # Security
 
-![The alarm mode follows presence: off at home, night when asleep, away when away. Each mode has its own triggers, and a trigger gets a silent or a loud response. Cameras record only when armed and the clips leave the house right away. There is always a code, the siren always stops, and a new alarm starts with a trial period.](../images/security.png)
+![The alarm mode follows presence: off at home, night when asleep, away when away. Each mode has its own triggers, and a trigger gets a silent or a loud response. Cameras record only when armed and the clips leave the house right away. Devices live on their own network and are off when not needed. There is always a code, the siren always stops, and a new alarm starts with a trial period.](../images/security.png)
 
 An alarm that goes off by mistake is worse than no alarm: after the second false alarm people
 stop arming it. This pattern keeps security calm and predictable: the alarm follows the
@@ -19,6 +19,7 @@ It builds on [Manual first](../conventions/manual-first.md),
   motion inside.
 - **Silent or loud**: record and notify first; the siren only where it helps.
 - **Record only when armed**, and move the clips off the machine right away.
+- **Devices on their own network**, and without power when they are not needed.
 - **Always a code**: on the panel, a keypad or a key tag. A logged-in dashboard may fill it in.
 - **Delays**: time to leave and time to come in.
 - **A siren that stops**: a time limit, and a stop button.
@@ -106,6 +107,23 @@ Cameras are part of security, and also the easiest way to spy on the people who 
 - **Keep it short**: clear old clips after a couple of weeks, and keep them out of the Home
   Assistant backups.
 
+## The devices themselves
+
+Cameras, plugs and other connected devices are the weakest part of a home network: cheap,
+rarely updated and often talking to a cloud. A hacked device should not lead to the laptops
+and phones in the same house.
+
+- **A network of their own**: put the devices on a separate network, apart from the personal
+  devices. Many modern routers offer this as an IoT or guest network, or as a VLAN. Home
+  Assistant may reach into that network; the devices may not reach out of it.
+- **No doors from the internet**: no port forwarding to a camera or a hub. Reach the home
+  through Home Assistant or a VPN, not through the device.
+- **Power off when not needed**: a camera that has no power records nothing and cannot be
+  hacked. Put cameras inside, and hubs that only serve the alarm, on a smart plug that
+  follows the mode: on when armed, off when people are at home.
+- **The basics**: change default passwords, keep the firmware up to date, and remove what
+  is no longer used.
+
 ## Always a code
 
 Disarming needs a code, also when nobody types it:
@@ -175,8 +193,9 @@ The dashboard button calls `script.security_disarm`; the panel itself keeps
 3. Triggers per mode in one place, each with its reason.
 4. Silent first, loud only where it helps; notifications on the alarm channel.
 5. Recording only when armed, clips uploaded off the machine right away.
-6. The panel always has a code; a logged-in dashboard fills it in through a script.
-7. Delays for leaving and coming in, set on the panel.
-8. A siren with a time limit and a stop button.
-9. A trial period without siren or notifications before it is real.
-10. Calm screens: the mode in words first, the triggers and log deeper.
+6. Connected devices on their own network, and without power when not needed.
+7. The panel always has a code; a logged-in dashboard fills it in through a script.
+8. Delays for leaving and coming in, set on the panel.
+9. A siren with a time limit and a stop button.
+10. A trial period without siren or notifications before it is real.
+11. Calm screens: the mode in words first, the triggers and log deeper.
