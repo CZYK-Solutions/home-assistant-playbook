@@ -1,5 +1,7 @@
 # Naming
 
+![Everything about one concept shares its prefix. Starting specific keeps the door open: a second room or a house-wide value is a new name next to the old ones, not a rename.](../images/naming.png)
+
 Entity IDs are the API of your Home Assistant configuration. Automations, dashboards, scripts
 and other instances all depend on them, and renaming later is expensive: history, statistics
 and every reference have to move along. These rules keep names predictable, searchable and

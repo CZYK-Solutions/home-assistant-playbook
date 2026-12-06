@@ -1,5 +1,7 @@
 # Manual first
 
+![Automation is a layer on top of things that already work by hand. Your choice per device wins over automation, and only a short safety list wins over your choice.](../images/manual-first.png)
+
 Everything in the house must work by hand. Automation is a layer on top, and for every
 device there is a way back to a state where the smart part stays out of the way.
 

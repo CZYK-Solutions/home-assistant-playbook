@@ -1,5 +1,7 @@
 # UI and UX
 
+![The overview stays quiet and only speaks up when something needs attention. Every tap goes one level deeper, and the technical part waits at the bottom.](../images/ui-ux.png)
+
 A Home Assistant dashboard is not a control room. The people who live in the house want to
 know whether everything is fine, and to change something now and then. The person who
 built it also wants to debug it. One screen cannot serve both, and a dashboard that shows
