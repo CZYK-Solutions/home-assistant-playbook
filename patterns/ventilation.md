@@ -19,6 +19,8 @@ It builds on [Colours](../conventions/colours.md), [Manual first](../conventions
 - **Steps instead of one alarm**: the further above "good", the more to open.
 - **Context in the advice**: cold outside means a short airing; air that is already
   improving needs nothing; a fresher room next door may be enough.
+- **Inner door or outside door**: an inner door shares air with the rest of the home, an
+  outside door brings in fresh air. Advise the one that helps, and only doors the room has.
 - **Silent when it is already done**: an open window or fast-falling CO2 means the advice
   was followed.
 - **Cooking and showering get their own mode**: a quick rise switches a fan to extract for a
@@ -57,8 +59,8 @@ Between "good" and "ventilate" the advice grows with the number:
 | 0 | below good | Air is good |
 | 1 | just above good | Open a window |
 | 2 | a third of the way | Open a second window |
-| 3 | two thirds of the way | Open the door for a moment |
-| 4 | above ventilate | Too high: open windows and door |
+| 3 | two thirds of the way | Open the outside door for a moment |
+| 4 | above ventilate | Too high: open windows and the outside door |
 
 Keep the step and a percentage of the scale as attributes. The step drives the badge and
 the notification; the percentage can later drive mechanical ventilation directly.
@@ -71,17 +73,31 @@ The same number does not always need the same advice:
   open, instead of a window left ajar for hours.
 - **Already improving**: when CO2 falls fast, by 150 ppm per hour or more, someone has
   already opened something. Say "falling, leave it".
-- **A fresher room next door**: when a room is only a little stuffy and a room on the same
-  hall is still good, opening the inner door is enough.
 - **Too much open**: when the air is good, the heating is on and more than the usual
   ventilation is open, say so: one window can close.
 - **Bad air outside**: when the outdoor air quality warning is high, airing is not the
   answer; say that instead.
 
+## Inner door or outside door
+
+The two doors do different things. An **outside door** brings in fresh air, fast: the
+quickest way to clear a room, and the most expensive when it is cold. An **inner door**
+only shares air with the rest of the home: enough when one room is a little stuffy and
+the room next to it is still good, useless when the whole home is.
+
+- **A little stuffy, fresher room next door**: open the inner door, and name that room
+  ("Bedroom 950 ppm: open the door to the hall, office 640 ppm").
+- **Stuffy everywhere, or above ventilate**: a window, or the outside door for a moment.
+- **No outside door in the room**: a bedroom gets window advice only. Keep per room which
+  doors it has, so the advice never asks for a door that is not there.
+- **Rooms on the same hall count as neighbours**, also a living room that opens onto the
+  hall without a door.
+
 ## Silent when it is already done
 
 With window and door sensors, the advice knows when it was followed: step 1 with a window
-open, step 2 with two windows or the door. Then the badge disappears and no notification
+open, step 2 with two windows or the outside door. An open inner door only counts for the
+advice to open it. Then the badge disappears and no notification
 goes out. Without sensors, fast-falling CO2 is the same signal.
 
 ## Badge and notification
@@ -127,8 +143,8 @@ template:
           {% set falling = states('sensor.living_room_co2_rate') | float(0) <= -150 %}
           {% if co2 < good %}Air is good
           {% elif falling %}Falling, leave it
-          {% elif co2 >= high %}Too high: {{ 'air briefly, windows and door wide open' if cold else 'open windows and door' }}
-          {% elif f >= 2/3 %}Stuffy: open the door for a moment
+          {% elif co2 >= high %}Too high: {{ 'air briefly, windows and outside door wide open' if cold else 'open windows and the outside door' }}
+          {% elif f >= 2/3 %}Stuffy: open the outside door for a moment
           {% elif f >= 1/3 %}Open a second window
           {% else %}{{ 'Air briefly' if cold else 'Open a window' }}
           {% endif %}
@@ -162,6 +178,8 @@ In Dutch, from a camper that uses this pattern every day:
 3. The highest room, named in the advice; rooms without a meter do not count.
 4. Steps between good and ventilate, with the step as an attribute.
 5. Cold outside, falling CO2 and a fresher room next door change the advice.
-6. Silent once the advice is followed.
-7. A notification only at ventilate, only to whoever is home, never at night.
-8. Cooking and showering detected by speed, time-limited, and ended by clean air.
+6. An inner door when a neighbouring room is fresh, an outside door for fresh air, and only
+   the doors a room has.
+7. Silent once the advice is followed.
+8. A notification only at ventilate, only to whoever is home, never at night.
+9. Cooking and showering detected by speed, time-limited, and ended by clean air.
