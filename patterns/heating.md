@@ -1,11 +1,17 @@
 # Heating
 
-![Presence picks a preset, the preset sets the target per zone, and a controller decides how to reach it in steps. A safety list sits on top and wins, also on manual.](../images/heating.png)
+![Presence picks a preset and the preset sets the target per zone. How the target is reached depends on the way you heat: a setpoint on a boiler or heat pump, a valve per room, or heaters Home Assistant switches. A safety list sits on top.](../images/heating.png)
 
 Heating is where a smart home can save the most and annoy the most. Too clever, and the
-heater fights the person who just turned it up; too simple, and it heats an empty house all
-day. This pattern keeps the decisions small and in plain words: how warm, where, and why,
-and leaves the heater usable by hand at all times.
+house fights the person who just turned the heating up; too simple, and it heats an empty
+house all day. This pattern keeps the decisions small and in plain words: how warm, where,
+and why, and leaves the heating usable by hand at all times.
+
+There are many ways to heat and to control it. Most homes already have a modulating boiler
+or heat pump that reaches a setpoint by itself, often through a smart thermostat such as
+Tado, Honeywell, Nest or Netatmo. Others add a valve on every radiator, or use heaters that
+Home Assistant switches itself. The first part of this pattern is the same for all of
+them. The last part, [Ways to heat](#ways-to-heat), says what Home Assistant does for each.
 
 It builds on [Manual first](../conventions/manual-first.md),
 [Source sensors](../conventions/source-sensors.md), [Notifications](../conventions/notifications.md)
@@ -15,15 +21,16 @@ and the [Presence](presence.md) and [Ventilation](ventilation.md) patterns.
 
 - **Presets with names**: Away, Eco, Home and Comfort, each a temperature in a helper.
 - **Presence picks the preset**: away means Away, asleep means Eco, home means Home. A
-  choice by hand wins until the situation changes.
+  change by hand wins until the situation changes.
 - **Zones**: a warm living room, cooler bedrooms and the coolest hall. The difference also
   drives the air through the house.
-- **How warm and how are two things**: the thermostat holds the target, a controller picks
-  the power in steps.
-- **Learn the heat loss**: it tells the controller which step can hold the target.
-- **Manual first**: on manual, nothing switches the heater by itself; the panel on the heater
-  works.
-- **A safety list that always wins**: overheating, a silent sensor, a power limit and frost.
+- **One owner of the schedule**: the device's own schedule or Home Assistant, never both.
+- **A window open pauses that room**.
+- **Manual first**: on manual, Home Assistant changes nothing.
+- **A safety list**: frost, a silent sensor, a fault, and more when Home Assistant switches
+  the heaters itself.
+- **Leave to the device what it does well**: a modulating boiler or heat pump gets a
+  setpoint, not a burner.
 
 ## Presets with names
 
@@ -32,14 +39,14 @@ temperature:
 
 | Preset | Default | When |
 | --- | --- | --- |
-| Away | 10 °C | nobody home: only frost protection |
+| Away | 15 °C | nobody home; longer away, lower |
 | Eco | 17 °C | asleep, or a short absence |
 | Home | 20 °C | someone home and awake |
 | Comfort | 21 °C | by choice, for a cold evening |
 
 Keep the preset in an `input_select` and the temperatures in `input_number` helpers. One
 automation applies the preset: when the preset or the temperature of the active preset
-changes, it sets the thermostat target. Changing "Home" from 20 to 19 °C then changes the
+changes, it sets the target of every zone. Changing "Home" from 20 to 19 °C then changes the
 house, without touching an automation.
 
 A new `input_number` starts at its minimum. Make the minimum the default, and nothing needs
@@ -56,34 +63,105 @@ The [Presence](presence.md) model already knows the situation. Let it choose:
 | home | Home |
 | empty | Eco |
 
-A preset chosen by hand wins: someone who picks Comfort on a cold evening keeps Comfort until
-the presence state changes, for example to asleep. Then the model takes over again. Add a
-preset "Manual" for a target that nothing changes until the person picks a preset again.
+A change by hand wins: someone who turns a room up in an app, on a thermostat or with a
+preset in Home Assistant keeps that until the presence state changes, for example to asleep.
+Then the model takes over again. Many thermostats have this built in as an override "until
+the next change"; use it rather than fight it. Add a preset "Manual" for a target that
+nothing changes until the person picks a preset again.
 
 ## Zones
 
-A house is not one temperature. A good start:
+A home is not one temperature. A good start:
 
-| Zone | Temperature |
-| --- | --- |
-| Living room | 20 °C |
-| Bedrooms | 17 °C |
-| Hall | 16 °C |
+| Zone | Home | Asleep |
+| --- | --- | --- |
+| Living room | 20 °C | 17 °C |
+| Bedrooms | 17 °C | 17 °C |
+| Hall | 16 °C | 16 °C |
 
-Give each zone its own target, and let the presets move them together: asleep lowers the
-living room, not the bedroom. With the hall as the coolest zone, an open door makes the air
-of a room mix with the hall, which is how indoor ventilation works (see
-[Ventilation](ventilation.md#temperature-zones)).
+Each zone has its own target, and the presets move them together: asleep lowers the living
+room, not the bedroom. With the hall as the coolest zone, an open door makes the air of a
+room mix with the hall, which is how indoor ventilation works (see
+[Ventilation](ventilation.md#temperature-zones)). How many zones you can steer depends on the
+way you heat; one thermostat for the whole home is one zone.
 
-## How warm and how
+## One owner of the schedule
 
-Split the decision in two:
+A thermostat with its own week schedule and Home Assistant with presets will undo each
+other. Choose one owner:
 
-- **The thermostat** (`generic_thermostat` or the device's own `climate` entity) holds the
-  target, the presets and the on/off. It is what people see and use.
-- **A controller** decides how to get there: which heater, which power step. In a
-  `generic_thermostat`, point its heater at a helper switch that is on as soon as any step
-  runs, and let an automation pick the step.
+- **The device's schedule**: Home Assistant only switches it to away and back, and leaves
+  the times of day to the device. Simple, and it works without Home Assistant.
+- **Home Assistant**: the device has no schedule, or one flat block, and presence picks the
+  preset. More precise, because it follows what people do, not the clock.
+
+Write down in the package which one it is.
+
+## A window open pauses that room
+
+Heating a room with the window open throws the heat outside. When a window or outside door
+of a zone has been open for a few minutes, set that zone to off or frost protection, and
+back to its preset when it closes. Many thermostats detect this themselves from a sudden
+drop; with a contact sensor it is faster and certain. This is the heating side of "too much
+open" in [Ventilation](ventilation.md#context).
+
+## Manual first
+
+The heating gets a [control mode](../conventions/manual-first.md): Automatic or Manual.
+
+- **Automatic**: presence, presets and the window rule do their work.
+- **Manual**: Home Assistant changes nothing. The thermostat, its app, the knobs and the panel
+  on a heater work as they always did.
+
+There is no automatic way back from manual. The person who chose it decides when it ends.
+
+## Safety
+
+Keep the safety rules in one list, in the package that owns the heating, so it is clear what
+still happens on manual:
+
+- **Frost**: below a minimum inside, with the heating off, ask once per cold period: "It is
+  6 °C inside, turn on frost protection?" A yes sets the Away preset; a no is not asked again
+  until it has been warmer for a while. Let it switch by itself only where that is agreed for
+  that place. A device with its own frost protection keeps it on.
+- **A silent sensor**: when a zone reports no temperature for a long time, say so. Heating
+  should never run blind.
+- **A fault**: a boiler or heat pump error, a thermostat offline, or a room that does not
+  reach its target in hours, sends a notification.
+
+## Ways to heat
+
+Everything above is the same for each way. What Home Assistant does differs:
+
+| Way | Examples | Home Assistant sets | The device does |
+| --- | --- | --- | --- |
+| A setpoint on a modulating boiler or heat pump | most homes, often via Tado, Honeywell, Nest or Netatmo | the setpoint and the mode | modulating, the flow temperature, its own timing |
+| A valve per room | smart radiator valves, underfloor zones | a target per room | opening and closing the valve |
+| Heaters Home Assistant switches | electric heaters on smart plugs, a heater with levels | everything: a thermostat and a controller | nothing but heating |
+
+### A setpoint on a modulating boiler or heat pump
+
+This is the common case. A modulating boiler or heat pump, with its thermostat, already
+reaches a setpoint by itself, and better than an automation can: it modulates its power and
+knows its own delays and its own home. Home Assistant talks to it through
+its `climate` entity and only sets what a person could set in the app: the target, the mode,
+sometimes a preset of the device. When Home Assistant is down, the heating keeps working.
+
+### A valve per room
+
+Smart radiator valves or underfloor zones turn every room into a zone. Home Assistant sets a
+target per room from the preset and the zone table; the system decides how much heat each
+room gets. A window rule per room fits here best.
+
+### Heaters Home Assistant switches
+
+Electric heaters on smart plugs, or a heater with power levels, have no brain of their own.
+Then Home Assistant is the controller. Split the decision in two:
+
+- **The thermostat** (`generic_thermostat`) holds the target, the presets and the on/off. It
+  is what people see and use. Point its heater at a helper switch that is on as soon as any
+  step runs.
+- **A controller**, an automation, decides how to get there: which heater, which step.
 
 Rules that keep it calm:
 
@@ -91,13 +169,11 @@ Rules that keep it calm:
   neighbouring steps instead of between everything and nothing.
 - **Look ahead**: if the temperature in five minutes (now plus the recent slope) is close
   enough, keep the step; the room is already warming up.
-- **A minimum time per step**: five minutes saves relays and burners, except when heating
-  up from cold, switching off or shedding power.
+- **A minimum time per step**: five minutes saves relays and burners, except when heating up
+  from cold, switching off or shedding power.
 - **Far below the target**: all steps, to warm up fast. **Far above**: off.
 
-## Learn the heat loss
-
-Over an hour, the energy balance of a room is simple:
+**Learn the heat loss.** Over an hour, the energy balance of a space is simple:
 
 ```text
 heater + internal heat - storage = UA × (T_inside - T_outside)
@@ -105,65 +181,36 @@ heater + internal heat - storage = UA × (T_inside - T_outside)
 
 `UA` is the heat loss in watts per degree: ventilation plus the walls. Learn it from the
 measured heater power, people and other appliances (everything electric ends up as heat),
-and the temperatures inside and out. Make it a sensor of its own.
-
-With `UA`, the controller knows the step that holds the target: `UA × (target - outside)`.
-Heating up from far below, it drops back to that step before the target, so it does not
+and the temperatures inside and out. With `UA`, the controller knows the step that holds the
+target, `UA × (target - outside)`, and drops back to it before the target, so it does not
 overshoot. It also says, in plain words, how well a place keeps its heat.
 
-## Manual first
+**Manual** means here: nothing turns a heater on, off or to another step by itself; the panel
+on the heater works, and it runs until someone turns it off.
 
-Every heater gets a [control mode](../conventions/manual-first.md): Automatic or Manual.
-
-- **Automatic**: the thermostat, the controller and the presets do their work.
-- **Manual**: nothing turns the heater on, off or to another step by itself. The panel on the
-  heater works, and a switch and a level in Home Assistant follow it. There is no thermostat
-  on manual: the heater runs until someone turns it off.
-- **Back to Automatic**: the thermostat takes over at once. If it is off, a heater that was
-  turned on by hand goes off.
-
-There is no automatic way back from manual. The person who chose it decides when it ends.
-
-## A safety list that always wins
-
-Some rules are above the control mode. Keep them in one list, in the package that owns the
-heater, so it is clear what still happens on manual:
+**The safety list grows**, and wins on manual too:
 
 - **Too hot inside**: above a safe maximum, the thermostat goes off and a notification says
   why.
-- **A silent sensor**: when the temperature sensor reports nothing for fifteen minutes while
-  heating, the thermostat goes off. A heater should never run blind.
-- **A device fault**: a smart plug or a heater that reports overheating or overload sends a
-  notification.
+- **A silent sensor**: after fifteen minutes without a temperature while heating, the
+  thermostat goes off.
+- **A device fault**: a plug or heater that reports overheating or overload.
 - **A power limit**: when the total load goes over the limit, drop straight to the highest
   step that fits, the largest heater first, not everything. Step back up only when the next
   step fits for two minutes with a margin. Set the same limit in the plug or the breaker
   itself, so it also works without Home Assistant.
-- **Frost**: see below.
-
-## Frost
-
-Frost protection is the one reason to heat an empty place. Below the Away temperature with
-the heater off, ask once per cold period: "It is 6 °C inside, turn on frost protection?" A
-yes sets the Away preset; a no is not asked again until it has been warmer for a while. Let
-it switch by itself only where that is agreed for that place, and say so in the package.
-
-## Heaters on a timer
-
-A heater that is only used now and then, in a bathroom for example, needs no thermostat.
-It starts by hand, the power use shows that it runs, and a timer with a duration in a helper
-switches it off again. A button stops it early.
 
 ## On screen
 
 Follow [UI and UX](../conventions/ui-ux.md):
 
 - **Level 0**: the temperature and the preset in words: "20 °C, Home".
-- **Level 1**: the presets as buttons, the target, Automatic or Manual.
-- **Level 2 and deeper**: the controller, the steps, the learned heat loss and the graphs.
+- **Level 1**: the presets as buttons, the target per room, Automatic or Manual.
+- **Level 2 and deeper**: the device details, the controller, the learned heat loss and the
+  graphs.
 
-A notification only for what someone has to do: frost, a fault, a heater that switched off
-for safety. Never for a step that changed.
+A notification only for what someone has to do: frost, a fault, heating that switched off
+for safety. Never for a preset that changed.
 
 ## Example: presence picks the preset
 
@@ -196,11 +243,11 @@ automation:
 ```
 
 A second automation applies the preset: it triggers on the preset and on the four
-temperature helpers, and sets the target of the thermostat with `climate.set_temperature`.
+temperature helpers, and sets the target of each zone with `climate.set_temperature`.
 
 ## Further reading
 
-In Dutch, from a camper that uses this pattern every day:
+In Dutch, from a camper where Home Assistant switches the heater itself:
 
 - [Warm blijven in je camper of caravan](https://offgrid.czyk.nl/leefklimaat/warm-blijven-camper-caravan/):
   from wool socks and a warm bed to heating the space, and staying warm with fresh air.
@@ -211,12 +258,14 @@ In Dutch, from a camper that uses this pattern every day:
 ## Checklist
 
 1. Presets with names, each temperature in a helper; the minimum is the default.
-2. Presence picks the preset; a choice by hand wins until the situation changes.
+2. Presence picks the preset; a change by hand wins until the situation changes.
 3. Zones: living room, bedrooms, hall, with the hall the coolest.
-4. The thermostat holds the target; a controller picks the step.
-5. Neighbouring steps, a look ahead and a minimum time per step.
-6. The heat loss learned as a sensor, and used to pick the step that holds the target.
-7. Automatic or Manual per heater; on manual nothing switches by itself.
-8. One safety list that wins on manual too: too hot, a silent sensor, a fault, a power limit.
-9. Frost: ask once per cold period; automatic only where agreed.
+4. One owner of the schedule, written down in the package.
+5. A window open pauses that room.
+6. Automatic or Manual; on manual Home Assistant changes nothing.
+7. Safety: frost asked once per cold period, a silent sensor, a fault.
+8. Leave to the device what it does well: a boiler or heat pump gets a setpoint, a valve a
+   target per room.
+9. When Home Assistant switches the heaters: a thermostat plus a controller in steps, the
+   learned heat loss, and a longer safety list with overheating and a power limit.
 10. Calm screens: the temperature and preset in words first, the technique deeper.
