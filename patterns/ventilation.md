@@ -98,6 +98,21 @@ little, and an open inner door between two rooms of the same temperature does al
 nothing. Then the advice says so: open two windows on opposite sides so air can cross, or
 switch on the fan. A small difference with no wind is the moment a fan earns its place.
 
+### Temperature zones
+
+You can make the indoor route work on purpose: heat the house in zones, so there is always a
+difference to drive the air. A good start:
+
+| Zone | Temperature |
+| --- | --- |
+| Living room | 20 °C |
+| Bedrooms | 18 °C |
+| Hall | 16 °C |
+
+Common guidance puts living spaces at 19 to 21 °C and bedrooms at 16 to 18 °C; a cooler hall
+is the step in between. With these steps, opening an inner door to the hall moves air on its
+own, and the warmest room is not where the stale air collects.
+
 Keep per room which doors it has, so the advice never asks for an outside door in a bedroom
 that has none. Rooms on the same hall count as neighbours, also a living room that opens onto
 the hall without a door.
