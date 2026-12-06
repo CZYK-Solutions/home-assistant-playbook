@@ -37,6 +37,7 @@ with those conventions, that most configurations end up needing.
 | Pattern | What it covers |
 | --- | --- |
 | [Presence](patterns/presence.md) | One model with away, asleep, home and empty; intent wins over signals, carbon dioxide as a source instead of a level |
+| [Ventilation](patterns/ventilation.md) | CO2 advice in plain words: thresholds as helpers, the highest room, steps, context, silent once followed, and a cooking and shower mode |
 
 The playbook grows step by step, as new conventions and patterns prove themselves in practice.
 
