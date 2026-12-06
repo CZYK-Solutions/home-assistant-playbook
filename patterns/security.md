@@ -15,8 +15,8 @@ It builds on [Manual first](../conventions/manual-first.md),
 
 - **The alarm panel is the source of truth** for away and asleep; presence follows it.
 - **Modes in plain words**: Off, Night, Away, and Away without alarm.
-- **Triggers per mode**: at night only the outside and the doors; when away also motion
-  inside.
+- **Triggers per mode**: at night only the outside and the doors; when away also the windows and
+  motion inside.
 - **Silent or loud**: record and notify first; the siren only where it helps.
 - **Always a code**: on the panel, a keypad or a key tag. A logged-in dashboard may fill it in.
 - **Delays**: time to leave and time to come in.
@@ -57,11 +57,19 @@ The same sensor means something else in another mode:
 | Sensor | Night | Away |
 | --- | --- | --- |
 | Outside camera: a person | trigger | trigger |
-| Door or window opens | trigger | trigger |
+| Outside door opens | trigger | trigger |
+| Window opens | ignored | trigger |
 | Motion inside | ignored | trigger |
 | Smoke | always | always |
 
-Motion inside at night is someone going to the bathroom. Keep the list per mode in one place,
+Motion inside at night is someone going to the bathroom, and a window opening at night is
+someone who wants fresh air: [Ventilation](ventilation.md) may even ask for it. A contact
+cannot tell a hand from inside from a hand from outside, so at night the windows do not count;
+the outside cameras still see who stands in front of one. A window that is open when Away is
+armed does not block arming: the panel leaves that window out, and the notification says
+which one.
+
+Keep the list per mode in one place,
 the package that owns the alarm, and let every trigger carry its reason: "Person at the
 back door", not "Alarm".
 
