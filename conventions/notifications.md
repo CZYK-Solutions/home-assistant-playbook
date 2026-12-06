@@ -1,5 +1,7 @@
 # Notifications
 
+![A value only becomes a message once it has settled and someone has to act. Then it goes to an audience, not a phone, with a severity the recipient controls, and it disappears again by itself once the problem is gone.](../images/notifications.png)
+
 A notification interrupts someone. That is its job, and also its cost: every message that
 did not need to be sent makes the next one easier to ignore. This page describes how to
 send fewer notifications that matter more.

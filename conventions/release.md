@@ -1,5 +1,7 @@
 # Release
 
+![Changes from your editor and from the UI meet in git. The release looks at what came in and does the least that is needed: nothing, a reload or a restart, always after the config check.](../images/release.png)
+
 With the configuration in git, changes come from two sides: from your editor (or an AI agent)
 through a push, and from Home Assistant itself when you change something in the UI. A release
 brings both together and makes the change live, with as little disruption as possible.

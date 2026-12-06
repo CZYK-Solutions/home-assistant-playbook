@@ -1,5 +1,7 @@
 # Packages per domain
 
+![Start in the UI and move to code when it grows: first one file per concept, then a folder per domain. Each domain keeps a small public surface, and dependencies run one way.](../images/packages.png)
+
 Once a configuration has more than a few dozen entities, `configuration.yaml`,
 `automations.yaml` and the UI helpers stop telling you what belongs together.
 [Packages](https://www.home-assistant.io/docs/configuration/packages/) let you keep

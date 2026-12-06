@@ -1,5 +1,7 @@
 # AI agents
 
+![The agent starts from rules in layers, with the most local file winning. It may look at the running system, but only reads; every change goes through git and a release, so it stays visible in history.](../images/ai-agents.png)
+
 An AI coding agent can write a template sensor, a package or a dashboard in seconds. It also
 writes them with the same confidence when it has misunderstood your setup. The difference is
 almost never the model; it is what the agent knows about *your* configuration before it

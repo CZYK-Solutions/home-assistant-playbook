@@ -1,5 +1,7 @@
 # Colours
 
+![Status colours mean the same everywhere and are the only colours on the overview. Measured values get a fixed scale on the detail screens, with comfortable always green, and the limits live in helpers instead of in each card.](../images/colours.png)
+
 A colour is read before any number. That makes it the quickest signal on a dashboard, and
 the easiest one to make meaningless: if green means "fine" on one card and "charging" on
 the next, people stop trusting colours altogether.

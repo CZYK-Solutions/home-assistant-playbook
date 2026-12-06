@@ -1,5 +1,7 @@
 # Backups
 
+![Home Assistant creates the backups, they live in two places, and the key lives somewhere else again. You watch the result, not the schedule: the owner only hears about it when the last successful backup is too old.](../images/backups.png)
+
 A backup only counts if you can restore it: on new hardware, on a bad day, without the
 old machine. This page describes a setup that needs no attention while it works and tells
 you when it stops working.

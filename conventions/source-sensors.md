@@ -1,5 +1,7 @@
 # Source sensors
 
+![Every external entity enters through one source sensor. Replace the device and you change one line; everything that reads the source sensor stays as it is.](../images/source-sensors.png)
+
 Devices and integrations come and go. A sensor breaks and you buy another brand, an
 integration is removed and added again, a firmware update renames its entities. If the
 entity ID of that device appears in twenty templates and automations, each change means

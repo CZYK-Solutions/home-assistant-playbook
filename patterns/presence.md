@@ -1,5 +1,7 @@
 # Presence
 
+![Away and asleep come from something you do on purpose, and no sensor overrules them. Only then do the signals decide between home and empty. Everything else reads this one model instead of making its own guess.](../images/presence.png)
+
 "Is someone home?" sounds like one question, but a configuration that grows ends up with
 several answers to it. The climate card counts carbon dioxide, the energy forecast looks at
 the last hour of consumption, the alarm knows you left. Sooner or later they disagree: the
