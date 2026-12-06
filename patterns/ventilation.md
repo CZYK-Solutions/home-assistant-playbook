@@ -31,12 +31,9 @@ It builds on [Colours](../conventions/colours.md), [Manual first](../conventions
 Two numbers decide everything: up to where the air is good, and from where it is time to
 act. Make both helpers, so they can be tuned in the UI without a release.
 
-| Space | Good up to | Ventilate from |
-| --- | --- | --- |
-| House | 800 ppm | 1200 ppm |
-| Small space (camper, tiny house) | 600 ppm | 1200 ppm |
-
-A small space fills up much faster, so it starts advising earlier. These are the same limits
+The defaults are **800 ppm** for good up to and **1200 ppm** for ventilate from, for every
+living space: a house, a camper or a tiny house. A small space fills up faster, but that
+only means the advice comes sooner, not that the limits change. They are the same limits
 as `colour_air` in [Colours](../conventions/colours.md), so the colour on the card and the
 advice always agree.
 
