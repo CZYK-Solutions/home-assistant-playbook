@@ -149,9 +149,11 @@ template:
 In Dutch, from a camper that uses this pattern every day:
 
 - [Ventileren in je camper of caravan](https://offgrid.czyk.nl/leefklimaat/slim-ventileren-luchtkwaliteit/):
-  fresh air when it is cold outside, and what CO2 does to sleep and concentration.
+  what the CO2 values mean, how air really moves, why blowing in sometimes beats extracting,
+  and sleeping in fresh air without getting cold.
 - [Slim ventileren: de dakventilator volgt de CO₂](https://offgrid.czyk.nl/automatisering/slim-ventileren-camper-co2-dakventilator/):
-  a roof fan driven by carbon dioxide, with a manual mode next to it.
+  a roof fan that follows the CO2 by itself: just enough, quietly, without blowing all the heat
+  outside.
 
 ## Checklist
 
