@@ -27,7 +27,7 @@ and the [Presence](presence.md) and [Ventilation](ventilation.md) patterns.
 - **One owner of the schedule**: the device's own schedule or Home Assistant, never both.
 - **A window open pauses that room**.
 - **Manual first**: on manual, Home Assistant changes nothing.
-- **A short safety list**: a silent sensor, a fault, a room that does not get warm; more
+- **A short safety list**: no temperature reading, a fault, a room that does not get warm; more
   when Home Assistant switches the heaters itself.
 - **Leave to the device what it does well**: a modulating boiler or heat pump gets a
   setpoint, not a burner.
@@ -120,8 +120,9 @@ There is no automatic way back from manual. The person who chose it decides when
 Keep the safety rules in one list, in the package that owns the heating, so it is clear what
 still happens on manual:
 
-- **A silent sensor**: when a zone reports no temperature for a long time, say so. Heating
-  should never run blind.
+- **No temperature reading**: when a sensor stops reporting (battery, range, offline), Home
+  Assistant keeps showing the last value. When a zone has no new reading for a long time, say
+  so. Heating should never run blind.
 - **A fault**: a boiler or heat pump error, or a thermostat offline, sends a notification.
 - **Not getting warm**: a room that does not reach its target in hours says so.
 
@@ -192,7 +193,7 @@ on the heater works, and it runs until someone turns it off.
 
 - **Too hot inside**: above a safe maximum, the thermostat goes off and a notification says
   why.
-- **A silent sensor**: after fifteen minutes without a temperature while heating, the
+- **No temperature reading**: after fifteen minutes without a temperature while heating, the
   thermostat goes off.
 - **A device fault**: a plug or heater that reports overheating or overload.
 - **A power limit**: when the total load goes over the limit, drop straight to the highest
@@ -267,7 +268,7 @@ In Dutch, from a camper where Home Assistant switches the heater itself:
 4. One owner of the schedule, written down in the package.
 5. A window open pauses that room.
 6. Automatic or Manual; on manual Home Assistant changes nothing.
-7. Safety: a silent sensor, a fault, a room that does not get warm.
+7. Safety: no temperature reading, a fault, a room that does not get warm.
 8. Leave to the device what it does well: a boiler or heat pump gets a setpoint, a valve a
    target per room.
 9. When Home Assistant switches the heaters: a thermostat plus a controller in steps, the
