@@ -171,7 +171,7 @@ temperature:
 - The difference in percentage points is the signal. Above about **6 points**, the room is
   humid: extract. Switch off a few points lower, so it does not flutter.
 
-A shower makes the difference jump within minutes; damp weather moves all rooms together and
+A shower makes the difference jump within seconds; damp weather moves all rooms together and
 leaves it near zero. Keep the threshold as a helper. Comparing dew points or absolute humidity
 removes the temperature effect entirely, if all rooms measure temperature well.
 
