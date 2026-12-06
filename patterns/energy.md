@@ -4,7 +4,9 @@
 
 With a dynamic contract, power costs something different every hour, and with solar panels
 some hours are free. That makes timing worth money: the same dishwasher run can cost twice as
-much at six in the evening as at two at night. This pattern turns prices into a few plain
+much at six in the evening as at two at night. Even without a dynamic contract, timing
+matters: a cheap hour is an hour with plenty of wind and sun or little demand, so using power
+then helps relieve the grid and uses cleaner power. This pattern turns prices into a few plain
 decisions, and keeps the people in charge of when things run.
 
 It builds on [Source sensors](../conventions/source-sensors.md),
