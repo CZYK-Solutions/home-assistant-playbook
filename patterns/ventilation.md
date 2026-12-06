@@ -106,7 +106,7 @@ difference to drive the air. A good start:
 | Zone | Temperature |
 | --- | --- |
 | Living room | 20 °C |
-| Bedrooms | 18 °C |
+| Bedrooms | 17 °C |
 | Hall | 16 °C |
 
 Common guidance puts living spaces at 19 to 21 °C and bedrooms at 16 to 18 °C; a cooler hall
