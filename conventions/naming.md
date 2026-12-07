@@ -117,6 +117,23 @@ in a technical "sources" section.
 A `_int` that is only copied one-to-one into a public sensor adds nothing. Put the logic in the
 public sensor and drop the `_int`.
 
+### Run it on an SSD, not an SD card
+
+The recorder writes all the time, and every sensor that changes often adds to it. On a
+Raspberry Pi with an SD card that costs both speed and the card's lifetime: the Home Assistant
+docs [warn about exactly that](https://www.home-assistant.io/integrations/recorder/), and name
+failing flash storage as a usual cause of a corrupt database.
+
+- **Prefer an SSD**: NVMe or SATA inside the machine, or USB-attached. On Home Assistant OS
+  you can keep the SD card for booting and
+  [move the data to an external disk](https://www.home-assistant.io/common-tasks/os/#using-external-data-disk)
+  (Settings > System > Storage > Move data disk). The data disk also holds Core and the
+  apps, so the whole system gets faster.
+- **Stuck with an SD card?** Use an
+  [A2 card](https://www.home-assistant.io/installation/raspberrypi/), exclude what you do not
+  need (the `_raw` glob above), and consider a higher `commit_interval` for the recorder.
+- **An SSD is not a backup.** Disks fail too; see [Backups](backups.md).
+
 ## Display names
 
 Entity IDs are for you and your code. Names are for the people using the dashboard, so they
