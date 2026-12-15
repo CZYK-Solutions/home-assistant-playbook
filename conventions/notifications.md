@@ -9,6 +9,8 @@ send fewer notifications that matter more.
 It builds on [UI and UX](ui-ux.md) (calm by default, the quietest signal that still works)
 and [Source sensors](source-sensors.md).
 
+The general principle underneath: [Technology should give rest, not ask for attention](https://solutions.czyk.nl/principles/give-rest-not-attention/). This page is how it works out in Home Assistant.
+
 ## In short
 
 - **Only when someone has to act**, and only to the people who can.
@@ -28,7 +30,7 @@ and [Source sensors](source-sensors.md).
 The complete rules, with the examples and the checklist, are the `ha-notifications` skill on
 mcp.czyk.nl. That is the one source; this page gives the short version.
 
-- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/#ha-notifications).
+- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/ha-notifications/).
 - Or let your AI agent apply them while it works, by adding the MCP server:
 
   ```bash

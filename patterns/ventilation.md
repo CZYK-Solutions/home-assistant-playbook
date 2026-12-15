@@ -10,6 +10,8 @@ and leaves the windows to the people who live there.
 It builds on [Colours](../conventions/colours.md), [Manual first](../conventions/manual-first.md),
 [Notifications](../conventions/notifications.md) and the [Presence](presence.md) pattern.
 
+The general principle underneath: [Measure before you decide](https://solutions.czyk.nl/principles/measure-before-you-decide/). This page is how it works out in Home Assistant.
+
 ## In short
 
 - **Advice, not automation**: windows and doors are for people. Only a fan or mechanical
@@ -33,7 +35,7 @@ It builds on [Colours](../conventions/colours.md), [Manual first](../conventions
 The complete rules, with the examples and the checklist, are the `ha-ventilation` skill on
 mcp.czyk.nl. That is the one source; this page gives the short version.
 
-- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/#ha-ventilation).
+- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/ha-ventilation/).
 - Or let your AI agent apply them while it works, by adding the MCP server:
 
   ```bash

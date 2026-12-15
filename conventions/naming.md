@@ -24,7 +24,7 @@ The complete rules (every suffix, units, display names, renaming, a checklist fo
 entity) are the `ha-naming` skill on mcp.czyk.nl. That is the one source; this page explains
 the ideas behind them.
 
-- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/#ha-naming).
+- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/ha-naming/).
 - Or let your AI agent apply them while it works, by adding the MCP server:
 
   ```bash

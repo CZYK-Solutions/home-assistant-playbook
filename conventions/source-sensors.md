@@ -12,6 +12,8 @@ logic reads only the source sensor. When the device changes, you change one line
 
 It builds on [Naming](naming.md) and [Packages per domain](packages.md).
 
+The general principle underneath: [Flow runs one way](https://solutions.czyk.nl/principles/flow-runs-one-way/). This page is how it works out in Home Assistant.
+
 ## In short
 
 - Every external entity (integration, device, MQTT, weather) enters your configuration
@@ -29,7 +31,7 @@ It builds on [Naming](naming.md) and [Packages per domain](packages.md).
 The complete rules, with the examples and the checklist, are the `ha-source-sensors` skill on
 mcp.czyk.nl. That is the one source; this page gives the short version.
 
-- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/#ha-source-sensors).
+- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/ha-source-sensors/).
 - Or let your AI agent apply them while it works, by adding the MCP server:
 
   ```bash

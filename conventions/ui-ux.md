@@ -16,6 +16,8 @@ technical part at the bottom.**
 
 It builds on [Naming](naming.md) and [Manual first](manual-first.md).
 
+The general principle underneath: [Technology should give rest, not ask for attention](https://solutions.czyk.nl/principles/give-rest-not-attention/). This page is how it works out in Home Assistant.
+
 ## In short
 
 - **Calm by default.** Inform only when it is relevant, in the least intrusive way that
@@ -37,7 +39,7 @@ It builds on [Naming](naming.md) and [Manual first](manual-first.md).
 The complete rules, with the examples and the checklist, are the `ha-ui-ux` skill on
 mcp.czyk.nl. That is the one source; this page gives the short version.
 
-- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/#ha-ui-ux).
+- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/ha-ui-ux/).
 - Or let your AI agent apply them while it works, by adding the MCP server:
 
   ```bash
