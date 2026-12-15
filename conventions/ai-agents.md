@@ -57,7 +57,7 @@ the agent follows whichever copy it read. Keep one source and link to it:
 
 ```markdown
 ## Naming
-- General rules: [playbook naming.md](https://github.com/CZYK-Solutions/home-assistant-playbook/blob/main/conventions/naming.md).
+- General rules: the `ha-naming` skill on [mcp.czyk.nl](https://mcp.czyk.nl/solutions/ha-playbook/).
 - Here: entity IDs of the camper start with `vehicle_`; UI labels are in Dutch.
 ```
 
@@ -97,6 +97,11 @@ description: Review a dashboard against the screen levels. Use for every new or 
 ```
 
 Keep skills next to the shared rules, so every instance uses the same version.
+
+A skill can also come from an MCP server, so every agent and every repository reads the same
+version without a copy. This playbook does that: its skills, such as `ha-naming`, are served
+at [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/). Add the
+server once and link to the skill from your `AGENTS.md` instead of copying its rules.
 
 ## Boundaries
 

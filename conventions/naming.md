@@ -18,6 +18,19 @@ stable for years.
 - A **suffix** tells you what kind of value it is (`_raw`, `_percentage`, `_today`, ...).
 - Logic reads **sensors**, not controls.
 
+## The full rules: the `ha-naming` skill
+
+The complete rules (every suffix, units, display names, renaming, a checklist for a new
+entity) are the `ha-naming` skill on mcp.czyk.nl. That is the one source; this page explains
+the ideas behind them.
+
+- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/).
+- Or let your AI agent apply them while it works, by adding the MCP server:
+
+  ```bash
+  claude mcp add --transport http ha-playbook https://mcp.czyk.nl/solutions/ha-playbook/mcp
+  ```
+
 ## Boundaries around concepts
 
 Most people start by creating template sensors and helpers in the UI. That is fine; the name
@@ -47,15 +60,12 @@ Read more: [Domain-Driven Design keeps it readable](https://solutions.czyk.nl/ar
 
 ### Start specific, generalise later
 
-Pick the most specific name that is true today. If there is one CO2 sensor in the living
-room, call it `living_room_co2`, not `co2`. If a second room gets one later, nothing collides.
-If you later want a house-wide value, you add `house_co2_max` next to it.
+Pick the most specific name that is true today: `living_room_co2`, not `co2`. A second room or
+a house-wide value (`house_co2_max`) is then a new name next to it. A generic `sensor.co2` that
+later has to mean several things has to be untangled reference by reference.
 
-Going the other way is expensive. A generic `sensor.co2` that later has to mean "the living
-room" in one automation and "the highest of all rooms" in another has to be untangled
-reference by reference.
-
-Read more: [Let software emerge](https://solutions.czyk.nl/articles/let-software-emerge/#emerge), on duplicating before you abstract.
+This is the CZYK. Solutions principle
+[Specific first, generic later](https://solutions.czyk.nl/principles/specific-first/).
 
 ### When your configuration grows
 
@@ -64,38 +74,6 @@ Once a concept has more than a few entities, it helps to give it its own YAML fi
 then be grouped in a folder (a domain), and the prefix follows the folder path:
 `packages/energy/storage/battery.yaml` holds `sensor.energy_storage_battery_percentage`.
 That is how CZYK. Solutions structures larger setups; see [Packages per domain](packages.md). Starting with concept names makes that step a matter of moving code, not renaming.
-
-## Suffixes
-
-| Suffix | Meaning | Example |
-| --- | --- | --- |
-| `_raw` | Fast-changing source value, excluded from the recorder, never shown on a dashboard | `sensor.solar_power_raw` |
-| `_int` | Internal step inside a concept, never read from outside | `sensor.heat_pump_demand_int` |
-| `_percentage` | Percentage from 0 to 100 | `sensor.battery_percentage` |
-| `_pct` | Fraction from 0 to 1 (say so in a comment) | `sensor.living_room_ventilation_duty_pct` |
-| `_today` | Counter that resets every day | `sensor.solar_energy_today` |
-| `_daily` | Calculated daily average, not a counter | `sensor.house_energy_consumption_daily` |
-| `_total` | Running total that never resets | `sensor.grid_energy_total` |
-| `_status` | Text status (`charging`, `idle`, `cold`, `critical`) | `sensor.battery_status` |
-| `_mean_5m`, `_change_24h` | Statistics: what it computes plus the window | `sensor.living_room_co2_mean_5m` |
-
-`_today` and `_daily` are easy to mix up. A counter you read at 18:00 that shows what happened
-since midnight is `_today`. The average per day over the last weeks is `_daily`.
-
-### Units
-
-Add the unit only where the default would be wrong or unclear:
-
-| Quantity | Default (no suffix) | Suffix when different |
-| --- | --- | --- |
-| Power | W | `_kw` |
-| Energy | kWh | `_wh` |
-| Temperature | always explicit | `_c` |
-| Voltage | always explicit | `_v` |
-| Current | always explicit | `_a` |
-| Money | always explicit | `_eur`, `_ct` |
-
-Thresholds for prices are always in the same unit everywhere (pick cents or euros, not both).
 
 ## `_raw` and stable mirrors
 
@@ -133,47 +111,3 @@ failing flash storage as a usual cause of a corrupt database.
   [A2 card](https://www.home-assistant.io/installation/raspberrypi/), exclude what you do not
   need (the `_raw` glob above), and consider a higher `commit_interval` for the recorder.
 - **An SSD is not a backup.** Disks fail too; see [Backups](backups.md).
-
-## Display names
-
-Entity IDs are for you and your code. Names are for the people using the dashboard, so they
-may be in your own language and in plain words:
-
-```yaml
-template:
-  - sensor:
-      - name: living_room_temperature_c
-        unique_id: living_room_temperature_c
-        # `name` sets the entity ID when the entity is first created. Give it a friendly
-        # name for people afterwards in the UI, or set one on the dashboard card.
-        # A template sensor made in the UI works the same way: name it after the ID first,
-        # then change the name.
-```
-
-Setting `unique_id` equal to `name` makes the entity editable in the UI and keeps the link
-between YAML and the entity registry obvious.
-
-## Logic reads sensors, not controls
-
-A helper such as `input_boolean.heat_pump_eco_mode` is something a person changes. Logic that
-depends on it reads a sensor instead, for example `binary_sensor.heat_pump_eco_mode`. Later the
-value may come from a schedule, a price or a device; then only that one sensor changes, not
-every automation that uses it.
-
-## Renaming safely
-
-- Rename additively: create the new entity next to the old one, move references, and remove
-  the old one only when the new one is stable. That keeps history.
-- An automation's entity ID comes from its `alias` when it is first created, not from its
-  `id:`. Changing `id:` does not rename the entity; rename it in the entity registry.
-- Search the whole config before renaming (`grep -rn "old_prefix_" .`), including dashboards
-  and other instances that read the entity over MQTT or the API.
-- Removing old entities from the registry is done in the UI, not by editing `.storage` by hand.
-
-## Checklist for a new entity
-
-1. Which concept does it belong to? That gives the prefix.
-2. What is the property? `{concept}_{property}`, as specific as is true today.
-3. Which suffix: is it volatile (`_raw`), internal (`_int`), a percentage, a day counter?
-4. Is the unit the default, or does it need a suffix?
-5. `unique_id` equal to `name`, display name in plain words.
