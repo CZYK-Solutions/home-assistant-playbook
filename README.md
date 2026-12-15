@@ -14,6 +14,17 @@ You have more than a handful of automations, or more than one instance, and you 
 configuration you still understand a year from now. Take what is useful; nothing here depends
 on the rest.
 
+## Use it with your AI agent
+
+Every convention and pattern here is also a skill on
+[mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/). The skills
+hold the full rules; the pages in this repository give the short version and the reasoning.
+Add the server and your agent applies them while it works:
+
+```bash
+claude mcp add --transport http ha-playbook https://mcp.czyk.nl/solutions/ha-playbook/mcp
+```
+
 ## What you find here
 
 | Part | What it covers |
