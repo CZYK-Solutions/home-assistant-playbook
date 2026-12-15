@@ -7,25 +7,26 @@ they differ.
 ## Conventions
 
 This configuration follows the
-[Home Assistant Playbook](https://github.com/CZYK-Solutions/home-assistant-playbook).
-Below is only what this repository adds or does differently.
+[Home Assistant Playbook](https://mcp.czyk.nl/solutions/ha-playbook/).
+The rules are skills on that MCP server; add it to your agent so it loads them while it
+works. Below is only what this repository adds or does differently.
 
-- Naming: [naming.md](https://github.com/CZYK-Solutions/home-assistant-playbook/blob/main/conventions/naming.md).
+- Naming: [`ha-naming`](https://mcp.czyk.nl/solutions/ha-playbook/ha-naming/).
   Here: <language of UI labels, prefixes specific to this home>.
-- Structure: [packages.md](https://github.com/CZYK-Solutions/home-assistant-playbook/blob/main/conventions/packages.md).
+- Structure: [`ha-packages`](https://mcp.czyk.nl/solutions/ha-playbook/ha-packages/).
   Here: <how packages are loaded, e.g. `!include_dir_named packages`>.
 - External entities only through source sensors in `packages/system/`
-  ([source-sensors.md](https://github.com/CZYK-Solutions/home-assistant-playbook/blob/main/conventions/source-sensors.md)).
+  ([`ha-source-sensors`](https://mcp.czyk.nl/solutions/ha-playbook/ha-source-sensors/)).
 - Every device that automations control has a control mode
-  ([manual-first.md](https://github.com/CZYK-Solutions/home-assistant-playbook/blob/main/conventions/manual-first.md)).
-- Screens and notifications: [ui-ux.md](https://github.com/CZYK-Solutions/home-assistant-playbook/blob/main/conventions/ui-ux.md),
-  [notifications.md](https://github.com/CZYK-Solutions/home-assistant-playbook/blob/main/conventions/notifications.md).
+  ([`ha-manual-first`](https://mcp.czyk.nl/solutions/ha-playbook/ha-manual-first/)).
+- Screens and notifications: [`ha-ui-ux`](https://mcp.czyk.nl/solutions/ha-playbook/ha-ui-ux/),
+  [`ha-notifications`](https://mcp.czyk.nl/solutions/ha-playbook/ha-notifications/).
 
 ## Git and release
 
 - <Straight to `main` / a pull request for every change>.
 - A change goes live with `./scripts/release.sh` on the Home Assistant machine
-  ([release.md](https://github.com/CZYK-Solutions/home-assistant-playbook/blob/main/conventions/release.md)).
+  ([`ha-release`](https://mcp.czyk.nl/solutions/ha-playbook/ha-release/)).
 
 ## Boundaries
 
