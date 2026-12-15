@@ -18,7 +18,7 @@ on the rest.
 
 | Part | What it covers |
 | --- | --- |
-| [Naming](conventions/naming.md) | Boundaries around concepts, starting specific, suffixes, units, `_raw` sensors and storage, renaming safely |
+| [Naming](conventions/naming.md) | Boundaries around concepts, starting specific, `_raw` sensors and storage; the full rules are the [`ha-naming` skill](https://mcp.czyk.nl/solutions/ha-playbook/) |
 | [Packages per domain](conventions/packages.md) | From one file per concept to a folder per domain, public and internal sensors, who may read whom |
 | [Source sensors](conventions/source-sensors.md) | One wrapper per external entity, so a new device means changing one line |
 | [Manual first](conventions/manual-first.md) | A control mode per device, a short safety list, and automation that never takes the switch away |
