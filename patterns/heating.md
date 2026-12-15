@@ -17,6 +17,8 @@ It builds on [Manual first](../conventions/manual-first.md),
 [Source sensors](../conventions/source-sensors.md), [Notifications](../conventions/notifications.md)
 and the [Presence](presence.md) and [Ventilation](ventilation.md) patterns.
 
+The general principle underneath: [Smart is a layer, not a condition](https://solutions.czyk.nl/principles/smart-is-a-layer/). This page is how it works out in Home Assistant.
+
 ## In short
 
 - **Presets with names**: Holiday, Away, Eco, Home and Comfort, each a temperature in a
@@ -38,7 +40,7 @@ and the [Presence](presence.md) and [Ventilation](ventilation.md) patterns.
 The complete rules, with the examples and the checklist, are the `ha-heating` skill on
 mcp.czyk.nl. That is the one source; this page gives the short version.
 
-- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/#ha-heating).
+- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/ha-heating/).
 - Or let your AI agent apply them while it works, by adding the MCP server:
 
   ```bash

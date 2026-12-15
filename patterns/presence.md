@@ -31,7 +31,7 @@ It builds on [Source sensors](../conventions/source-sensors.md) and [Packages pe
 The complete rules, with the examples and the checklist, are the `ha-presence` skill on
 mcp.czyk.nl. That is the one source; this page gives the short version.
 
-- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/#ha-presence).
+- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/ha-presence/).
 - Or let your AI agent apply them while it works, by adding the MCP server:
 
   ```bash

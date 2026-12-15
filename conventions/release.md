@@ -9,6 +9,8 @@ brings both together and makes the change live, with as little disruption as pos
 This page describes one command that does that, and the [script](../scripts/release.sh) that
 implements it.
 
+The general principle underneath: [Make change boring](https://solutions.czyk.nl/principles/make-change-boring/). This page is how it works out in Home Assistant.
+
 ## In short
 
 - **Git is the source.** You edit anywhere and push; the Home Assistant machine pulls.
@@ -26,7 +28,7 @@ implements it.
 The complete rules, with the examples and the checklist, are the `ha-release` skill on
 mcp.czyk.nl. That is the one source; this page gives the short version.
 
-- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/#ha-release).
+- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/ha-release/).
 - Or let your AI agent apply them while it works, by adding the MCP server:
 
   ```bash

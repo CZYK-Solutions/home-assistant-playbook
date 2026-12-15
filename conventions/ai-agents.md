@@ -32,7 +32,7 @@ repository (Claude Code, Codex, Cursor, Copilot and others).
 The complete rules, with the examples and the checklist, are the `ha-ai-agents` skill on
 mcp.czyk.nl. That is the one source; this page gives the short version.
 
-- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/#ha-ai-agents).
+- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/ha-ai-agents/).
 - Or let your AI agent apply them while it works, by adding the MCP server:
 
   ```bash

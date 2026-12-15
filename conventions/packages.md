@@ -12,6 +12,8 @@ that still reads clearly after years.
 It builds on [Naming](naming.md): a boundary around a concept, and names that start
 specific.
 
+The general principles underneath: [Structure serves flow](https://solutions.czyk.nl/principles/structure-serves-flow/) and [Flow runs one way](https://solutions.czyk.nl/principles/flow-runs-one-way/). This page is how it works out in Home Assistant.
+
 ## In short
 
 - **Start in the UI**, move to code when it grows.
@@ -30,7 +32,7 @@ specific.
 The complete rules, with the examples and the checklist, are the `ha-packages` skill on
 mcp.czyk.nl. That is the one source; this page gives the short version.
 
-- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/#ha-packages).
+- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/ha-packages/).
 - Or let your AI agent apply them while it works, by adding the MCP server:
 
   ```bash

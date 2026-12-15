@@ -18,6 +18,8 @@ This page describes a small pattern for both: a **control mode per device**.
 
 It builds on [Naming](naming.md) and [Packages per domain](packages.md).
 
+The general principle underneath: [Smart is a layer, not a condition](https://solutions.czyk.nl/principles/smart-is-a-layer/). This page is how it works out in Home Assistant.
+
 ## In short
 
 - Every device that automations control gets a **control mode**: Auto, plus one or more
@@ -37,7 +39,7 @@ It builds on [Naming](naming.md) and [Packages per domain](packages.md).
 The complete rules, with the examples and the checklist, are the `ha-manual-first` skill on
 mcp.czyk.nl. That is the one source; this page gives the short version.
 
-- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/#ha-manual-first).
+- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/ha-manual-first/).
 - Or let your AI agent apply them while it works, by adding the MCP server:
 
   ```bash

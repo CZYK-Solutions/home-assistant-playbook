@@ -11,6 +11,8 @@ a switch that always works.
 It builds on [Manual first](../conventions/manual-first.md),
 [UI and UX](../conventions/ui-ux.md) and the [Presence](presence.md) pattern.
 
+The general principle underneath: [Smart is a layer, not a condition](https://solutions.czyk.nl/principles/smart-is-a-layer/). This page is how it works out in Home Assistant.
+
 ## In short
 
 - **The switch on the wall always works**: with or without Home Assistant.
@@ -30,7 +32,7 @@ It builds on [Manual first](../conventions/manual-first.md),
 The complete rules, with the examples and the checklist, are the `ha-lighting` skill on
 mcp.czyk.nl. That is the one source; this page gives the short version.
 
-- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/#ha-lighting).
+- Read them: [mcp.czyk.nl/solutions/ha-playbook](https://mcp.czyk.nl/solutions/ha-playbook/ha-lighting/).
 - Or let your AI agent apply them while it works, by adding the MCP server:
 
   ```bash
